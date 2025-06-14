@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}GraphQL Gateway{% endblock title %}
+{% block header_title %}GraphQL Gateway{% endblock header_title %}
+{% block header_subtitle %}Titik Akses API Terpadu{% endblock header_subtitle %}
+
+{% block page_content %}
+<div class="max-w-2xl mx-auto text-center">
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">Selamat Datang di GraphQL Gateway!</h2>
+        <p class="text-gray-600 mb-6">
+            Ini adalah titik masuk utama untuk semua data layanan mikro kami.
+            Anda dapat mengakses API GraphQL melalui endpoint berikut.
+        </p>
+        <div class="space-y-4">
+            <a href="/graphql" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 text-lg font-semibold shadow-md">
+                <i class="fas fa-play-circle mr-3"></i> Buka GraphQL Playground
+            </a>
+            <p class="text-sm text-gray-500">
+                Gunakan Playground untuk menjelajahi skema, menulis query, dan berinteraksi dengan data.
+            </p>
+        </div>
+        <hr class="my-6 border-gray-200">
+        <h3 class="text-xl font-semibold text-gray-800 mb-3">Endpoint API REST Layanan Mikro (Internal):</h3>
+        <ul class="list-disc list-inside text-left text-gray-600 space-y-1 max-w-sm mx-auto">
+            <li>Booking Service: <a href="{{ SERVICE_URLS.BOOKING_SERVICE }}/api/bookings" class="text-blue-500 hover:underline" target="_blank">{{ SERVICE_URLS.BOOKING_SERVICE }}/api/bookings</a></li>
+            <li>Ticket Service: <a href="{{ SERVICE_URLS.TICKET_SERVICE }}/tickets" class="text-blue-500 hover:underline" target="_blank">{{ SERVICE_URLS.TICKET_SERVICE }}/tickets</a></li>
+            <li>Driver Service: <a href="{{ SERVICE_URLS.DRIVER_SERVICE }}/api/drivers" class="text-blue-500 hover:underline" target="_blank">{{ SERVICE_URLS.DRIVER_SERVICE }}/api/drivers</a></li>
+            <li>Vehicle Service: <a href="{{ SERVICE_URLS.VEHICLE_SERVICE }}/api/vehicles" class="text-blue-500 hover:underline" target="_blank">{{ SERVICE_URLS.VEHICLE_SERVICE }}/api/vehicles</a></li>
+            <li>Route Service: <a href="{{ SERVICE_URLS.ROUTE_SERVICE }}/api/routes" class="text-blue-500 hover:underline" target="_blank">{{ SERVICE_URLS.ROUTE_SERVICE }}/api/routes</a></li>
+        </ul>
+        <p class="text-xs text-gray-500 mt-4">
+            * Alamat di atas mungkin perlu disesuaikan dengan konfigurasi Docker Compose Anda.
+        </p>
+    </div>
+</div>
+{% endblock page_content %}

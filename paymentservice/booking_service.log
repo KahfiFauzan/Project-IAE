@@ -1,0 +1,100 @@
+2025-06-06 03:37:04,952 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2025-06-06 03:37:04,954 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-06 03:37:04,954 - werkzeug - INFO -  * Restarting with stat
+2025-06-06 03:37:05,605 - werkzeug - WARNING -  * Debugger is active!
+2025-06-06 03:37:05,610 - werkzeug - INFO -  * Debugger PIN: 116-946-522
+2025-06-06 03:38:32,712 - werkzeug - INFO -  * Detected change in 'D:\\iea\\iae_tubes(hampir Final)\\iae_tubes\\utstubes_iae\\paymentservice\\payment_service.py', reloading
+2025-06-06 03:38:32,785 - werkzeug - INFO -  * Restarting with stat
+2025-06-06 03:38:33,379 - werkzeug - WARNING -  * Debugger is active!
+2025-06-06 03:38:33,382 - werkzeug - INFO -  * Debugger PIN: 116-946-522
+2025-06-06 03:39:01,310 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5002
+2025-06-06 03:39:01,310 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-06 03:39:01,311 - werkzeug - INFO -  * Restarting with stat
+2025-06-06 03:39:01,892 - werkzeug - WARNING -  * Debugger is active!
+2025-06-06 03:39:01,895 - werkzeug - INFO -  * Debugger PIN: 116-946-522
+2025-06-06 03:39:02,634 - BookingService - INFO - BookingService: Fetching tickets from http://localhost:5003/tickets...
+2025-06-06 03:39:08,839 - BookingService - INFO - BookingService: Successfully fetched tickets from http://localhost:5003/tickets
+2025-06-06 03:39:08,842 - BookingService - INFO - BookingService: Fetching kendaraan from http://localhost:5008/api/vehicles...
+2025-06-06 03:39:10,893 - BookingService - INFO - BookingService: Successfully fetched kendaraan from http://localhost:5008/api/vehicles
+2025-06-06 03:39:10,902 - BookingService - INFO - BookingService: Fetching driver from http://localhost:5004/api/drivers...
+2025-06-06 03:39:12,981 - BookingService - INFO - BookingService: Successfully fetched driver from http://localhost:5004/api/drivers
+2025-06-06 03:39:12,982 - BookingService - INFO - BookingService: Fetching booked seats for ticket 1 from http://localhost:5001/api/bookings/ticket/1/booked_seats...
+2025-06-06 03:39:15,060 - BookingService - INFO - BookingService: Successfully fetched booked seats for ticket 1 from http://localhost:5001/api/bookings/ticket/1/booked_seats
+2025-06-06 03:39:15,071 - BookingService - ERROR - Unexpected error in index route: bookings.html
+Traceback (most recent call last):
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\utstubes_iae\paymentservice\payment_service.py", line 284, in index
+    return render_template('bookings.html',
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: bookings.html
+2025-06-06 03:39:15,123 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:39:15] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-06-06 03:39:15,470 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:39:15] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-06-06 03:39:15,474 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:39:15] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-06-06 03:39:15,535 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:39:15] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=fGxifhSYQ9etbckMoHFz HTTP/1.1" 200 -
+2025-06-06 03:39:15,543 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:39:15] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-06-06 03:39:25,735 - werkzeug - INFO -  * Detected change in 'D:\\iea\\iae_tubes(hampir Final)\\iae_tubes\\utstubes_iae\\paymentservice\\payment_service.py', reloading
+2025-06-06 03:39:25,801 - werkzeug - INFO -  * Restarting with stat
+2025-06-06 03:39:26,415 - werkzeug - WARNING -  * Debugger is active!
+2025-06-06 03:39:26,419 - werkzeug - INFO -  * Debugger PIN: 116-946-522
+2025-06-06 03:45:48,866 - BookingService - INFO - BookingService: Fetching tickets from http://localhost:5003/tickets...
+2025-06-06 03:45:55,082 - BookingService - INFO - BookingService: Successfully fetched tickets from http://localhost:5003/tickets
+2025-06-06 03:45:55,082 - BookingService - INFO - BookingService: Fetching kendaraan from http://localhost:5008/api/vehicles...
+2025-06-06 03:45:57,117 - BookingService - INFO - BookingService: Successfully fetched kendaraan from http://localhost:5008/api/vehicles
+2025-06-06 03:45:57,117 - BookingService - INFO - BookingService: Fetching driver from http://localhost:5004/api/drivers...
+2025-06-06 03:45:59,185 - BookingService - INFO - BookingService: Successfully fetched driver from http://localhost:5004/api/drivers
+2025-06-06 03:45:59,186 - BookingService - INFO - BookingService: Fetching booked seats for ticket 1 from http://localhost:5001/api/bookings/ticket/1/booked_seats...
+2025-06-06 03:46:01,271 - BookingService - INFO - BookingService: Successfully fetched booked seats for ticket 1 from http://localhost:5001/api/bookings/ticket/1/booked_seats
+2025-06-06 03:46:01,276 - BookingService - ERROR - Unexpected error in index route: bookings.html
+Traceback (most recent call last):
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\utstubes_iae\paymentservice\payment_service.py", line 284, in index
+    return render_template('bookings.html',
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\iea\iae_tubes(hampir Final)\iae_tubes\.venv\Lib\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: bookings.html
+2025-06-06 03:46:01,286 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:46:01] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-06-06 03:46:01,384 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:46:01] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-06-06 03:46:01,386 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:46:01] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-06-06 03:46:01,411 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:46:01] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=iWIqyP6VESm7Izsq8WHZ HTTP/1.1" 200 -
+2025-06-06 03:46:01,447 - werkzeug - INFO - 127.0.0.1 - - [06/Jun/2025 03:46:01] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-06-06 03:46:01,760 - werkzeug - INFO -  * Detected change in 'D:\\iea\\iae_tubes(hampir Final)\\iae_tubes\\utstubes_iae\\paymentservice\\payment_service.py', reloading
+2025-06-06 03:46:01,826 - werkzeug - INFO -  * Restarting with stat

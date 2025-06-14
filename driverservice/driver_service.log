@@ -1,0 +1,467 @@
+2025-06-09 00:51:04,665 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 00:51:04,671 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 00:51:21,725 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 00:51:21,732 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 00:54:36,124 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 00:54:36,130 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 00:56:24,960 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 00:56:27,042 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 13:40:50,649 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 13:40:50,654 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 13:40:52,352 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 13:40:52,356 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 13:42:18,548 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 13:42:18,552 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 13:43:44,880 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 13:43:44,888 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 13:43:47,081 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 13:43:47,085 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 13:44:10,271 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 13:44:10,276 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 13:45:12,629 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 13:45:12,634 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:12:53,621 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:13:07,964 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 14:13:09,331 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 14:13:17,050 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 14:13:18,448 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 14:13:26,178 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 14:13:27,547 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 14:13:35,230 - DriverService - INFO - API: Returning driver 4.
+2025-06-09 14:13:36,676 - DriverService - INFO - API: Returning driver 4.
+2025-06-09 14:13:44,333 - DriverService - INFO - API: Returning driver 4.
+2025-06-09 14:13:45,819 - DriverService - INFO - API: Returning driver 4.
+2025-06-09 14:14:07,030 - DriverService - INFO - UI: Displaying 4 drivers.
+2025-06-09 14:14:10,774 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 14:14:12,840 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:19:32,392 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 14:19:32,396 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:22:05,382 - DriverService - INFO - UI: Displaying 4 drivers.
+2025-06-09 14:22:10,218 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 14:22:12,268 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:22:13,732 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:22:28,115 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 14:22:30,766 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:22:37,199 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 14:22:40,422 - DriverService - INFO - UI: Displaying 4 drivers.
+2025-06-09 14:22:46,287 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 14:22:55,426 - DriverService - INFO - API: Returning driver 4.
+2025-06-09 14:23:04,519 - DriverService - INFO - API: Returning driver 4.
+2025-06-09 14:34:23,080 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 14:34:23,085 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:37:35,485 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 14:37:35,493 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:37:37,525 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 14:37:37,530 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:38:46,888 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 14:38:46,893 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:41:22,407 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 14:41:22,411 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:43:00,940 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 14:43:00,947 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:46:11,601 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 14:46:11,606 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:47:44,005 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:47:46,982 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:48:17,834 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:48:20,782 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:48:39,205 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:48:42,150 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:49:02,278 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:49:05,237 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:49:36,357 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 14:49:36,363 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 14:49:48,850 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:49:51,813 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:54:05,476 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:54:08,451 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:55:12,145 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:55:12,932 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:55:18,425 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 14:55:21,407 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:00:05,602 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:00:05,606 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:00:22,305 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:00:25,278 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:00:33,507 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:00:36,413 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:01:54,324 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:02:27,675 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:02:29,733 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:02:35,134 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:02:36,699 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:02:37,193 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:03:25,369 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:03:27,422 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:03:51,434 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:03:53,497 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:04:43,128 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:04:45,171 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:04:46,506 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:04:48,570 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:05:06,939 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:05:08,993 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:05:09,197 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:05:11,256 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:05:11,475 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:05:13,522 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:05:29,817 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:05:31,875 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:05:37,009 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:05:39,073 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:05:41,313 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:06:20,115 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:06:22,175 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:12:28,598 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:12:30,647 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:12:32,297 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:12:34,349 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:12:36,864 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:12:36,869 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:12:42,942 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:12:44,991 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:12:54,179 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:12:56,222 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:15:28,017 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:15:30,062 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:15:32,164 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:15:51,069 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:15:53,131 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:19:43,125 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:19:45,073 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:19:45,165 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:19:53,193 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:20:03,793 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:20:12,032 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:20:34,029 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:20:42,220 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:21:21,623 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:21:23,667 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:21:39,151 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:21:41,217 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:21:42,950 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:21:51,148 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:22:12,942 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:22:12,946 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:22:19,491 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 15:22:25,671 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:22:27,721 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:23:06,548 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:23:14,767 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:23:16,134 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:23:18,185 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:24:52,788 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:25:00,127 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:25:02,184 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:25:17,925 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:25:19,959 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:25:37,265 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:25:39,332 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:25:55,369 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:25:57,424 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:26:11,305 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:26:13,341 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:31:14,638 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:31:14,653 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:31:16,691 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:31:46,885 - DriverService - INFO - API: Returning driver 4.
+2025-06-09 15:31:53,055 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:31:55,107 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:32:30,538 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:34:25,511 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:34:25,516 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:35:54,167 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:38:54,020 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:38:54,024 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:39:11,108 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:39:11,113 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:40:23,364 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:40:23,372 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:40:44,426 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:40:44,431 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:41:44,360 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:41:46,406 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:41:48,321 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:41:58,613 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:42:18,169 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:42:20,222 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:42:20,330 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:42:23,264 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:42:25,326 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:42:30,636 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:42:38,729 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:42:38,734 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:42:42,398 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:42:59,484 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:43:05,214 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:43:07,264 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:43:09,768 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:43:14,832 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:43:25,103 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:43:56,372 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:43:58,413 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:44:00,501 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:44:03,466 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:45:11,115 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:45:19,308 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:46:58,789 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:47:04,648 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:47:06,698 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:47:06,995 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:47:23,705 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:47:58,351 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:47:58,356 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:48:00,414 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:48:00,418 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:48:56,268 - DriverService - INFO - Database tables created for DriverService.
+2025-06-09 15:48:56,283 - DriverService - INFO - Initial drivers seeded for DriverService.
+2025-06-09 15:48:57,214 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:48:57,219 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:49:14,584 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:49:15,543 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:49:17,606 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:49:22,809 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:49:51,902 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:50:11,622 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:50:13,672 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:50:31,530 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:50:33,581 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:50:41,777 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:50:43,838 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:51:00,919 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:51:02,979 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:51:24,996 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:51:27,046 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:51:58,240 - DriverService - INFO - API: Returning driver 1.
+2025-06-09 15:52:04,409 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 15:52:06,459 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:52:17,247 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:52:20,224 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 15:55:01,429 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:55:01,435 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 15:57:49,884 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 15:57:49,889 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:05:00,674 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 16:05:02,737 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:05:08,845 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:05:15,132 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 16:05:17,092 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:05:17,186 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:12:40,898 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:12:50,649 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 16:12:51,180 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:12:52,710 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:13:18,419 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 16:13:20,468 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:15:21,676 - DriverService - INFO - Database tables created for DriverService.
+2025-06-09 16:15:21,702 - DriverService - INFO - Initial drivers seeded for DriverService.
+2025-06-09 16:15:23,492 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:15:23,500 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:15:39,275 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:15:49,554 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:15:50,493 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:16:00,763 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:17:02,491 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:17:12,739 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:18:21,128 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:18:21,137 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:21:27,837 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:21:38,081 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:21:53,249 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:22:03,544 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:27:20,767 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:27:31,038 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:29:26,406 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:29:33,964 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 16:29:36,017 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:29:43,373 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:29:43,384 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:29:50,351 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 16:29:52,410 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:31:08,716 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:31:14,974 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 16:31:17,036 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:35:56,261 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:35:56,269 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:36:22,647 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:40:15,658 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:40:24,350 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 16:40:25,934 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:40:26,414 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:45:13,667 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:45:13,675 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:45:15,399 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:45:15,406 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:47:16,864 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:47:16,873 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:47:34,089 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:47:34,365 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 16:48:34,352 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:48:34,361 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:48:37,613 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:48:37,623 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:48:40,858 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:48:40,869 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:48:44,115 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:48:44,126 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:48:47,375 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:48:47,385 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 16:48:50,672 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 16:48:50,682 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 17:07:15,365 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 17:07:15,377 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 17:07:21,672 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 17:07:21,674 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 17:07:23,732 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:07:23,745 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:07:37,162 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:07:47,405 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:10:14,822 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:10:25,111 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:10:46,216 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:10:56,436 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:13:56,334 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:14:06,598 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:26:22,366 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:26:32,615 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:36:14,221 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 17:36:14,229 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 17:36:38,591 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 17:36:38,600 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 17:36:41,700 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 17:36:41,709 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 17:36:52,488 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:37:02,768 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:44:47,132 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:44:57,348 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:52:31,836 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:52:42,149 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:53:02,018 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:53:12,243 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:55:00,323 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:55:10,586 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:55:27,994 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:55:38,265 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:56:03,331 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:56:13,600 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:58:39,108 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 17:58:49,406 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 18:00:46,596 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:04:04,385 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:04:42,558 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:04:57,319 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:05:04,314 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:05:28,283 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 18:05:42,675 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:06:13,404 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 18:06:23,653 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 18:06:52,874 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:10:49,960 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:10:58,900 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 18:10:58,910 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 18:12:31,254 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:14:35,081 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:19:08,505 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:23:11,221 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:26:29,165 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:27:18,321 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:31:19,355 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:35:12,228 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:42:04,609 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 18:42:04,616 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 18:43:00,670 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:43:25,932 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:46:19,560 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:49:14,631 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:50:00,630 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:50:07,703 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:51:11,756 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 18:53:47,836 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:00:35,797 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:00:43,785 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:00:43,789 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:01:28,938 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:02:42,105 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:03:19,571 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:03:34,237 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:03:41,300 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:03:50,595 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 19:04:04,980 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:04:14,113 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:09:47,229 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:09:47,234 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:09:48,138 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:09:48,142 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:10:45,339 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:10:45,347 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:10:57,749 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:10:57,755 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:11:04,060 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:11:04,064 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:11:14,346 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:11:14,350 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:11:40,555 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:11:40,564 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:13:18,008 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:13:18,013 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:18:07,454 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:26:33,473 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:26:33,477 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:26:50,112 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:26:50,117 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:27:06,624 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:27:06,630 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:32:29,380 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:32:36,427 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:32:43,456 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 19:33:10,495 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:33:10,500 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 19:34:34,798 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 19:34:34,803 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 22:28:58,994 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 22:28:58,994 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 22:28:59,737 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-09 22:28:59,742 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-09 22:30:40,746 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 22:30:53,111 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 22:31:00,150 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 22:31:23,999 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 22:31:26,053 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 22:31:30,080 - DriverService - INFO - UI: Displaying 4 drivers.
+2025-06-09 22:31:58,872 - DriverService - INFO - UI: Displaying 4 drivers.
+2025-06-09 22:32:04,114 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-09 22:32:06,195 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 22:33:08,038 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 22:33:19,375 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 22:34:30,024 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 22:34:40,310 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-09 22:35:15,809 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 22:35:16,589 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 22:35:18,342 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 22:35:22,895 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 22:35:23,589 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 22:35:25,483 - DriverService - INFO - API: Returning driver 3.
+2025-06-09 22:36:10,095 - DriverService - INFO - API: Returning driver 3.
+2025-06-14 10:51:43,805 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-14 10:51:43,811 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-14 10:51:44,543 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-14 10:51:44,548 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-14 10:53:37,735 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-14 10:53:39,803 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-14 10:54:16,801 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-14 10:54:27,108 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-14 10:56:38,911 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-14 10:56:38,918 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-14 10:57:50,780 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-14 10:57:50,785 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-14 10:57:51,345 - DriverService - INFO - Database tables already exist for DriverService. Skipping creation.
+2025-06-14 10:57:51,349 - DriverService - INFO - Driver database already has data. Skipping initial seeding.
+2025-06-14 10:58:20,245 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-14 10:58:29,376 - DriverService - INFO - API: Returning 3 drivers (active_only=true).
+2025-06-14 10:58:30,566 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-14 10:58:31,446 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-14 10:58:40,820 - DriverService - INFO - API: Returning 4 drivers (active_only=None).
+2025-06-14 10:58:52,090 - DriverService - INFO - UI: Displaying 4 drivers.
+2025-06-14 10:58:55,324 - DriverService - INFO - API: Returning driver 3.
+2025-06-14 10:59:04,487 - DriverService - INFO - API: Returning driver 3.
+2025-06-14 10:59:13,577 - DriverService - INFO - API: Returning driver 3.

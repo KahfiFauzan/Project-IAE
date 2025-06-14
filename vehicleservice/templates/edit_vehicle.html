@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Edit Kendaraan" }}{% endblock title %}
+
+{% block page_header %}
+<header class="bg-blue-600 text-white shadow-lg">
+    <div class="container mx-auto px-4 py-12 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">
+            <i class="fas fa-edit mr-2"></i>Edit Kendaraan
+        </h1>
+        <p class="text-lg md:text-xl opacity-90">Perbarui detail untuk kendaraan: {{ vehicle.type }} ({{ vehicle.plate }})</p>
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_content %}
+<div class="max-w-2xl mx-auto">
+    <a href="{{ url_for('show_vehicles') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-6 transition-colors duration-200">
+        <i class="fas fa-arrow-left mr-2"></i> Kembali ke Daftar Kendaraan
+    </a>
+    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+        <div class="bg-blue-600 text-white p-6 rounded-t-xl">
+            <h2 class="text-xl md:text-2xl font-bold">Edit Kendaraan #{{ vehicle.id }}</h2>
+        </div>
+        <div class="p-6">
+            <form action="{{ url_for('edit_vehicle', vehicle_id=vehicle.id) }}" method="POST" class="space-y-6">
+                <div>
+                    <label for="type" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Jenis Kendaraan
+                    </label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200" 
+                           id="type" name="type" 
+                           value="{{ request.form.type if request.form.get('type') is defined else vehicle.type }}" required>
+                </div>
+                <div>
+                    <label for="plate" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Plat Nomor
+                    </label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200" 
+                           id="plate" name="plate" 
+                           value="{{ request.form.plate if request.form.get('type') is defined else vehicle.plate }}" required style="text-transform: uppercase;">
+                </div>
+                <div>
+                    <label for="capacity" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Kapasitas (kursi)
+                    </label>
+                    <input type="number" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200" 
+                           id="capacity" name="capacity" 
+                           value="{{ request.form.capacity if request.form.get('type') is defined else vehicle.capacity }}" required min="1">
+                </div>
+                <div>
+                    <label for="seat_layout_definition" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Denah Kursi (JSON, Opsional)
+                    </label>
+                    <textarea class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white font-mono text-sm transition-all duration-200" 
+                              id="seat_layout_definition" name="seat_layout_definition" rows="5" 
+                              placeholder='Kosongkan untuk menghapus denah. Contoh: {"rows": 3, ...}'>{{ request.form.seat_layout_definition if request.form.get('type') is defined else (seat_layout_str_input if seat_layout_str_input else "") }}</textarea>
+                    <small class="text-gray-500 text-xs">Pastikan `total_seats_generated` sesuai kapasitas jika diisi.</small>
+                </div>
+                <div class="flex justify-between mt-6">
+                    <a href="{{ url_for('show_vehicles') }}" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-200">
+                        <i class="fas fa-times mr-2"></i>Batal
+                    </a>
+                    <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200">
+                        <i class="fas fa-save mr-2"></i>Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="flex items-center justify-center space-x-2">
+    <i class="fas fa-bus"></i>
+    <span>&copy; {{ current_year }} VehicleService - Edit Kendaraan</span>
+</div>
+{% endblock footer_text %}

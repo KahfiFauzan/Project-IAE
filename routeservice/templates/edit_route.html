@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Edit Rute" }}{% endblock title %}
+
+{% block header_icon %}fas fa-edit{% endblock header_icon %}
+{% block header_title %}Edit Rute Perjalanan{% endblock header_title %}
+{% block header_subtitle %}Perbarui detail rute: {{ route.origin }} → {{ route.destination }}{% endblock header_subtitle %}
+{% block header_description %}Ubah informasi rute sesuai kebutuhan{% endblock header_description %}
+
+{% block page_content %}
+<div class="max-w-4xl mx-auto">
+    <div class="mb-6">
+        <a href="{{ url_for('show_routes') }}" class="inline-flex items-center px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Kembali ke Daftar Rute
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden animate-fade-in">
+                <div class="bg-gradient-to-r from-green-600 to-green-700 px-6 py-4">
+                    <h2 class="text-xl font-semibold text-white flex items-center">
+                        <i class="fas fa-edit mr-3"></i>
+                        Edit Rute #{{ route.id }}
+                    </h2>
+                </div>
+
+                <div class="p-8">
+                    <form action="{{ url_for('edit_route', route_id=route.id) }}" method="POST" class="space-y-6 needs-validation" novalidate>
+                        <div class="floating-label">
+                            <input type="text" id="origin" name="origin"
+                                   value="{{ request.form.origin if request.form.get('origin') is defined else route.origin }}"
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none transition-colors"
+                                   placeholder=" " required>
+                            <label for="origin" class="text-gray-500 font-medium">Kota Asal</label>
+                        </div>
+
+                        <div class="floating-label">
+                            <input type="text" id="destination" name="destination"
+                                   value="{{ request.form.destination if request.form.get('destination') is defined else route.destination }}"
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none transition-colors"
+                                   placeholder=" " required>
+                            <label for="destination" class="text-gray-500 font-medium">Kota Tujuan</label>
+                        </div>
+
+                        <div class="floating-label">
+                            <input type="text" id="duration" name="duration"
+                                   value="{{ request.form.duration if request.form.get('duration') is defined else route.duration }}"
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none transition-colors"
+                                   placeholder=" " required>
+                            <label for="duration" class="text-gray-500 font-medium">Durasi Perjalanan</label>
+                        </div>
+
+                        <div class="floating-label">
+                            <input type="text" id="distance" name="distance"
+                                   value="{{ request.form.distance if request.form.get('distance') is defined else route.distance }}"
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none transition-colors"
+                                   placeholder=" " required>
+                            <label for="distance" class="text-gray-500 font-medium">Jarak Tempuh</label>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                            <a href="{{ url_for('show_routes') }}" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 px-6 rounded-xl font-semibold text-center transition-colors">
+                                <i class="fas fa-times mr-2"></i>
+                                Batal
+                            </a>
+                            <button type="submit" class="flex-1 btn-gradient text-white py-3 px-6 rounded-xl font-semibold">
+                                <i class="fas fa-save mr-2"></i>
+                                Simpan Perubahan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl shadow-xl p-6 animate-fade-in" style="animation-delay: 0.1s">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-eye mr-2 text-blue-500"></i>
+                    Preview Rute
+                </h3>
+
+                <div class="route-card rounded-xl p-4">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-blue-100 p-2 rounded-full mr-3">
+                            <i class="fas fa-map-marker-alt text-blue-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800" id="previewTitle">{{ route.origin }} → {{ route.destination }}</h4>
+                    </div>
+
+                    <div class="space-y-2 text-sm text-gray-600">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock mr-2 text-green-500"></i>
+                            <span><strong>Durasi:</strong> <span id="previewDuration">{{ route.duration }}</span></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-route mr-2 text-purple-500"></i>
+                            <span><strong>Jarak:</strong> <span id="previewDistance">{{ route.distance }}</span></span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center text-xs text-gray-500 mt-3">
+                        <i class="fas fa-id-badge mr-1"></i>
+                        <span>ID: #{{ route.id }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-6 mt-6 animate-fade-in" style="animation-delay: 0.2s">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-info-circle mr-2 text-blue-500"></i>
+                    Informasi
+                </h3>
+
+                <div class="space-y-3 text-sm text-gray-600">
+                    <div class="flex items-start">
+                        <i class="fas fa-lightbulb mr-2 text-yellow-500 mt-0.5"></i>
+                        <div>
+                            <strong>Tips:</strong> Pastikan informasi yang dimasukkan akurat untuk memberikan pengalaman terbaik kepada penumpang.
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <i class="fas fa-exclamation-triangle mr-2 text-orange-500 mt-0.5"></i>
+                        <div>
+                            <strong>Perhatian:</strong> Perubahan rute akan mempengaruhi semua jadwal yang menggunakan rute ini.
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <i class="fas fa-calendar-alt mr-2 text-blue-500 mt-0.5"></i>
+                        <div>
+                            <strong>Dibuat:</strong> {{ route.created_at.strftime('%d %B %Y') if route.created_at else 'Tidak diketahui' }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-6 mt-6 animate-fade-in" style="animation-delay: 0.3s">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-chart-bar mr-2 text-green-500"></i>
+                    Statistik Rute
+                </h3>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-blue-50 rounded-lg p-3 text-center">
+                        <div class="text-2xl font-bold text-blue-600">{{ route.total_schedules or 0 }}</div>
+                        <div class="text-xs text-blue-700">Jadwal Aktif</div>
+                    </div>
+
+                    <div class="bg-green-50 rounded-lg p-3 text-center">
+                        <div class="text-2xl font-bold text-green-600">{{ route.total_bookings or 0 }}</div>
+                        <div class="text-xs text-green-700">Total Booking</div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-center">
+                    {% if route.is_active %}
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">
+                            <i class="fas fa-circle mr-1"></i>
+                            Rute Aktif
+                        </span>
+                    {% else %}
+                        <span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">
+                            <i class="fas fa-circle mr-1"></i>
+                            Rute Nonaktif
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .floating-label {
+        position: relative;
+        margin-bottom: 1.5rem;
+    }
+
+    .floating-label label {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        color: #6b7280;
+        pointer-events: none;
+        transition: all 0.2s ease;
+        background: white;
+        padding: 0 0.25rem;
+    }
+
+    .floating-label input:focus + label,
+    .floating-label input:not(:placeholder-shown) + label {
+        top: -0.5rem;
+        left: 0.75rem;
+        font-size: 0.75rem;
+        color: #3b82f6;
+    }
+
+    .route-card {
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        border: 1px solid #d1d5db;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        transition: all 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .animate-fade-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .needs-validation .form-control:invalid {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.25);
+    }
+
+    .needs-validation .form-control:valid {
+        border-color: #16a34a;
+        box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25);
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Live preview update
+    const originInput = document.getElementById('origin');
+    const destinationInput = document.getElementById('destination');
+    const durationInput = document.getElementById('duration');
+    const distanceInput = document.getElementById('distance');
+
+    const previewTitle = document.getElementById('previewTitle');
+    const previewDuration = document.getElementById('previewDuration');
+    const previewDistance = document.getElementById('previewDistance');
+
+    function updatePreview() {
+        const origin = originInput.value || '{{ route.origin }}';
+        const destination = destinationInput.value || '{{ route.destination }}';
+        const duration = durationInput.value || '{{ route.duration }}';
+        const distance = distanceInput.value || '{{ route.distance }}';
+
+        previewTitle.textContent = `${origin} → ${destination}`;
+        previewDuration.textContent = duration;
+        previewDistance.textContent = distance;
+    }
+
+    originInput.addEventListener('input', updatePreview);
+    destinationInput.addEventListener('input', updatePreview);
+    durationInput.addEventListener('input', updatePreview);
+    distanceInput.addEventListener('input', updatePreview);
+
+    // Form validation
+    const form = document.querySelector('.needs-validation');
+
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            // Show error message
+            const firstInvalid = form.querySelector(':invalid');
+            if (firstInvalid) {
+                firstInvalid.focus();
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        form.classList.add('was-validated');
+    });
+
+    // Real-time validation feedback
+    const inputs = form.querySelectorAll('input[required]');
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            if (this.checkValidity()) {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            } else {
+                this.classList.remove('is-valid');
+                this.classList.add('is-invalid');
+            }
+        });
+
+        input.addEventListener('input', function() {
+            if (this.classList.contains('was-validated')) {
+                if (this.checkValidity()) {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else {
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                }
+            }
+        });
+    });
+});
+</script>
+{% endblock page_content %}

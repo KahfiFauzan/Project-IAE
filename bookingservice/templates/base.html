@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TransportApp{% endblock title %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+    <nav class="bg-blue-800 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold tracking-wider hover:text-blue-200 transition-colors duration-200">
+                <i class="fas fa-bus mr-2"></i>TransportApp
+            </a>
+            <div class="flex space-x-6">
+                <a href="http://localhost:5001/" class="hover:text-blue-200 transition-colors duration-200 flex items-center">
+                    <i class="fas fa-ticket-alt mr-1"></i>Booking
+                </a>
+                <a href="http://localhost:5003/" class="hover:text-blue-200 transition-colors duration-200 flex items-center">
+                    <i class="fas fa-ticket-alt mr-1"></i>Tiket
+                </a>
+                <a href="http://localhost:5004/" class="hover:text-blue-200 transition-colors duration-200 flex items-center">
+                    <i class="fas fa-id-card-alt mr-1"></i>Driver
+                </a>
+                <a href="http://localhost:5005/" class="hover:text-blue-200 transition-colors duration-200 flex items-center">
+                    <i class="fas fa-route mr-1"></i>Rute
+                </a>
+                <a href="http://localhost:5008/" class="hover:text-blue-200 transition-colors duration-200 flex items-center">
+                    <i class="fas fa-bus-alt mr-1"></i>Kendaraan
+                </a>
+                <a href="http://localhost:5002/" class="hover:text-blue-200 transition-colors duration-200 flex items-center">
+                    <i class="fas fa-money-check-alt mr-1"></i>Pembayaran
+                </a>
+                <a href="http://localhost:5000/" class="hover:text-blue-200 transition-colors duration-200 flex items-center">
+                    <i class="fas fa-cloud mr-1"></i>GraphQL
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    {% block page_header %}
+    <header class="bg-blue-600 text-white shadow-lg py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2">
+                {% block header_title %}Selamat Datang{% endblock header_title %}
+            </h1>
+            <p class="text-lg md:text-xl opacity-90">
+                {% block header_subtitle %}Sistem Manajemen Transportasi Anda{% endblock header_subtitle %}
+            </p>
+        </div>
+    </header>
+    {% endblock page_header %}
+
+    <main class="container mx-auto px-4 py-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="space-y-3 mb-6">
+                    {% for category, message in messages %}
+                        <div class="relative p-4 rounded-lg shadow-md flex items-center justify-between text-white transition-all duration-300 ease-in-out transform translate-x-0 opacity-100
+                            {% if category == 'success' %}bg-green-500 border-green-700
+                            {% elif category == 'danger' %}bg-red-500 border-red-700
+                            {% elif category == 'warning' %}bg-yellow-500 border-yellow-700
+                            {% elif category == 'info' %}bg-blue-500 border-blue-700
+                            {% else %}bg-gray-500 border-gray-700{% endif %}"
+                            role="alert">
+                            <div class="flex items-center">
+                                {% if category == 'success' %}<i class="fas fa-check-circle mr-3"></i>
+                                {% elif category == 'danger' %}<i class="fas fa-times-circle mr-3"></i>
+                                {% elif category == 'warning' %}<i class="fas fa-exclamation-triangle mr-3"></i>
+                                {% elif category == 'info' %}<i class="fas fa-info-circle mr-3"></i>
+                                {% else %}<i class="fas fa-bell mr-3"></i>{% endif %}
+                                <span>{{ message }}</span>
+                            </div>
+                            <button type="button" class="text-white hover:text-gray-100 opacity-75 hover:opacity-100 transition-opacity ml-4" aria-label="Close" onclick="this.closest('[role=\'alert\']').classList.add('opacity-0', 'translate-x-full'); setTimeout(() => this.closest('[role=\'alert\']').remove(), 300);">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block page_content %}{% endblock page_content %}
+    </main>
+
+    <footer class="bg-blue-800 text-white py-6 mt-12 shadow-inner">
+        <div class="container mx-auto px-4 text-center text-sm opacity-90">
+            {% block footer_text %}
+            <div class="flex items-center justify-center space-x-2">
+                <i class="fas fa-code"></i>
+                <span>KEL 3 SI4610 &copy; {{ current_year }}</span>
+            </div>
+            {% endblock footer_text %}
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-hide alerts after 5 seconds
+            setTimeout(() => {
+                document.querySelectorAll('[role="alert"]').forEach(alert => {
+                    alert.classList.add('opacity-0', 'translate-x-full');
+                    setTimeout(() => alert.remove(), 300); // Wait for transition to finish
+                });
+            }, 5000);
+        });
+    </script>
+    {% block page_scripts %}{% endblock page_scripts %}
+</body>
+</html>

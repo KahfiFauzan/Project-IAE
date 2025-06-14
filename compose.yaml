@@ -1,0 +1,102 @@
+services:
+  python-bookingservice:
+    build:
+      context: ./bookingservice
+      dockerfile: ../bookingserviceDockerfile
+    container_name: python-bookingservice
+    restart: unless-stopped
+    init: true
+    ports:
+      - "5001:5001"
+    networks:
+      - backend
+    # env_file: .env  # Uncomment if .env file exists in ./bookingservice
+
+  python-driverservice:
+    build:
+      context: ./driverservice
+      dockerfile: ../driverserviceDockerfile
+    container_name: python-driverservice
+    restart: unless-stopped
+    init: true
+    ports:
+      - "5004:5004"
+    networks:
+      - backend
+    # env_file: .env  # Uncomment if .env file exists in ./driverservice
+
+  python-graphql_gateway:
+    build:
+      context: ./graphql_gateway
+      dockerfile: ../graphql_gatewayDockerfile
+    container_name: python-graphql_gateway
+    restart: unless-stopped
+    init: true
+    ports:
+      - "5000:5000"
+    networks:
+      - backend
+    # env_file: .env  # Uncomment if .env file exists in ./graphql_gateway
+    depends_on:
+      - python-bookingservice
+      - python-driverservice
+      - python-paymentservice
+      - python-routeservice
+      - python-ticketservice
+      - python-vehicleservice
+
+  python-paymentservice:
+    build:
+      context: ./paymentservice
+      dockerfile: ../paymentserviceDockerfile
+    container_name: python-paymentservice
+    restart: unless-stopped
+    init: true
+    ports:
+      - "5002:5002"
+    networks:
+      - backend
+    # env_file: .env  # Uncomment if .env file exists in ./paymentservice
+
+  python-routeservice:
+    build:
+      context: ./routeservice
+      dockerfile: ../routeserviceDockerfile
+    container_name: python-routeservice
+    restart: unless-stopped
+    init: true
+    ports:
+      - "5005:5005"
+    networks:
+      - backend
+    # env_file: .env  # Uncomment if .env file exists in ./routeservice
+
+  python-ticketservice:
+    build:
+      context: ./ticketservice
+      dockerfile: ../ticketserviceDockerfile
+    container_name: python-ticketservice
+    restart: unless-stopped
+    init: true
+    ports:
+      - "5003:5003"
+    networks:
+      - backend
+    # env_file: .env  # Uncomment if .env file exists in ./ticketservice
+
+  python-vehicleservice:
+    build:
+      context: ./vehicleservice
+      dockerfile: ../vehicleserviceDockerfile
+    container_name: python-vehicleservice
+    restart: unless-stopped
+    init: true
+    ports:
+      - "5008:5008"
+    networks:
+      - backend
+    # env_file: .env  # Uncomment if .env file exists in ./vehicleservice
+
+networks:
+  backend:
+    driver: bridge

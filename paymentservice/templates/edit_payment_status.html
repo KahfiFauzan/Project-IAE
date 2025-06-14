@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Edit Status Pembayaran" }}{% endblock title %}
+
+{% block page_header %}
+<header class="bg-blue-800 text-white shadow-lg py-6">
+    <div class="container mx-auto text-center">
+        <h1 class="text-3xl font-bold flex items-center justify-center">
+            <i class="fas fa-money-check-alt mr-2"></i>Edit Status Pembayaran
+        </h1>
+        <p class="text-lg opacity-90 mt-2">Untuk Payment ID #{{ payment.id }} (Booking ID #{{ payment.booking_id }})</p>
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_content %}
+<div class="container mx-auto px-4 py-6">
+    <a href="{{ url_for('index') }}" class="text-blue-600 hover:text-blue-700 flex items-center mb-6 transition-colors duration-200">
+        <i class="fas fa-arrow-left mr-2"></i>Kembali ke Riwayat Pembayaran
+    </a>
+    <div class="bg-white rounded-xl shadow-lg">
+        <div class="bg-blue-800 text-white p-6 rounded-t-xl">
+            <h2 class="text-xl font-semibold">Edit Status untuk Payment Record #{{ payment.id }}</h2>
+        </div>
+        <div class="p-6">
+            <div class="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200">
+                <h5 class="text-lg font-medium mb-4">Detail Pembayaran Saat Ini</h5>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-600"><span class="font-medium">ID Booking:</span> #{{ payment.booking_id }}</p>
+                        <p class="text-sm text-gray-600"><span class="font-medium">Pelanggan:</span> {{ payment.customer_name or (booking.customer_name if booking else 'N/A') }}</p>
+                        <p class="text-sm text-gray-600"><span class="font-medium">Rute:</span> {{ display_route_info }}</p>
+                        <p class="text-sm text-gray-600"><span class="font-medium">Jadwal:</span> {{ display_departure_time }}</p>
+                        <p class="text-sm text-gray-600"><span class="font-medium">Driver:</span> {{ display_driver_name }}</p>
+                        <p class="text-sm text-gray-600"><span class="font-medium">Kendaraan:</span> {{ display_vehicle_plate }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600"><span class="font-medium">Jumlah:</span> Rp {{ '{:,}'.format(payment.amount)|replace(',', '.') }}</p>
+                        <p class="text-sm text-gray-600"><span class="font-medium">Kode Pembayaran:</span> {{ payment.payment_code_used or 'N/A' }}</p>
+                        <p class="text-sm text-gray-600"><span class="font-medium">Status Payment Service:</span>
+                            <span class="inline-flex items-center px-2 py-1 rounded-full text-sm font-medium
+                                {% if payment.payment_status == 'completed' %}bg-green-100 text-green-800
+                                {% elif payment.payment_status == 'pending' %}bg-yellow-100 text-yellow-800
+                                {% elif payment.payment_status == 'failed' or payment.payment_status == 'cancelled_by_admin' %}bg-red-100 text-red-800
+                                {% elif payment.payment_status == 'refunded' %}bg-blue-100 text-blue-800
+                                {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {{ payment.payment_status|capitalize|replace('_', ' ') }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                {% if booking %}
+                <p class="mt-2 text-sm text-gray-600"><strong>Status di Booking Service:</strong>
+                    <span class="inline-flex items-center px-2 py-1 rounded-full text-sm font-medium
+                        {% if booking.payment_status == 'paid' %}bg-green-100 text-green-800
+                        {% elif booking.payment_status == 'cancelled' %}bg-gray-600 text-white
+                        {% else %}bg-red-100 text-red-800{% endif %}">
+                        {{ booking.payment_status|capitalize }}
+                    </span>
+                </p>
+                {% else %}
+                <p class="mt-2 text-yellow-600 text-sm"><i class="fas fa-exclamation-triangle mr-2"></i>Tidak dapat memuat status dari Booking Service saat ini.</p>
+                {% endif %}
+            </div>
+            <form action="{{ url_for('edit_payment_status', payment_id=payment.id) }}" method="POST">
+                <div class="mb-6">
+                    <label for="status" class="block text-sm font-medium text-gray-700 mb-2">Ubah Status Pembayaran Ke:</label>
+                    <select name="status" id="status" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mt-1">
+                        <option value="pending" {% if payment.payment_status == 'pending' %}selected{% endif %}>Pending (Menunggu)</option>
+                        <option value="completed" {% if payment.payment_status == 'completed' %}selected{% endif %}>Completed (Lunas)</option>
+                        <option value="failed" {% if payment.payment_status == 'failed' %}selected{% endif %}>Failed (Gagal)</option>
+                        <option value="refunded" {% if payment.payment_status == 'refunded' %}selected{% endif %}>Refunded (Dikembalikan)</option>
+                        <option value="cancelled_by_admin" {% if payment.payment_status == 'cancelled_by_admin' %}selected{% endif %}>Cancelled by Admin</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">Mengubah status akan mencoba sinkronisasi dengan status booking di layanan booking jika relevan.</p>
+                </div>
+                <div class="flex justify-between">
+                    <a href="{{ url_for('index') }}" class="inline-flex items-center text-blue-600 hover:text-blue-700">
+                        <i class="fas fa-times mr-2"></i>Batal
+                    </a>
+                    <button type="submit" class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition duration-200 inline-flex items-center">
+                        <i class="fas fa-save mr-2"></i>Simpan Status
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="text-center text-gray-600 py-4">
+    &copy; {{ current_year }} PaymentService - Edit Status Pembayaran.
+</div>
+{% endblock footer_text %}

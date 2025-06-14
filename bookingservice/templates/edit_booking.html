@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Edit Booking" }} - TicketMaster{% endblock title %}
+
+{% block page_header %}
+<header class="bg-blue-600 text-white shadow-lg" role="banner">
+    <div class="container mx-auto px-4 py-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2 flex items-center justify-center">
+            <i class="fas fa-calendar-check mr-2" aria-hidden="true"></i>Edit Booking
+        </h1>
+        <p class="text-lg md:text-xl opacity-90">Perbarui detail untuk Booking #{{ booking.id }}</p>
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_content %}
+<div class="max-w-2xl mx-auto" role="main">
+    <a href="{{ url_for('index') }}"
+       class="inline-flex items-center text-blue-600 hover:text-blue-700 mb-4 transition-colors duration-200"
+       aria-label="Kembali ke Daftar Pemesanan">
+        <i class="fas fa-arrow-left mr-2" aria-hidden="true"></i> Kembali ke Daftar Booking
+    </a>
+    <div class="bg-white rounded-xl shadow-lg transition-all duration-300">
+        <div class="bg-blue-700 text-white p-4 rounded-t-xl">
+            <p class="text-xl md:text-2xl font-bold">Edit Booking #{{ booking.id }}</p>
+        </div>
+        <div class="p-6">
+            <div class="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900 mb-3">Detail Booking Saat Ini</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="space-y-1">
+                        <p><span class="font-semibold text-gray-700">ID Tiket:</span> #{{ booking.ticket_id }}</p>
+                        {% if ticket %}
+                        <p><span class="font-semibold text-gray-700">Rute:</span>
+                            {{ ticket.route_origin or 'N/A' }} - {{ ticket.route_destination or 'N/A' }}
+                            {% if ticket.route_duration and ticket.route_distance %}
+                            ({{ ticket.route_duration }} - {{ ticket.route_distance }})
+                            {% endif %}
+                        </p>
+                        <p><span class="font-semibold text-gray-700">Jadwal:</span> {{ ticket.departure_time_formatted or 'N/A' }}</p>
+                        {% else %}
+                        <p><span class="font-semibold text-gray-700">Rute:</span> <span class="text-gray-500">Info tiket tidak tersedia</span></p>
+                        {% endif %}
+                        <p><span class="font-semibold text-gray-700">Kursi:</span>
+                            {% if booking.booked_seat_ids %}
+                            <span class="font-bold">{{ booking.booked_seat_ids|join(', ') }}</span>
+                            <span class="text-gray-500">({{ booking.num_seats }} kursi)</span>
+                            {% else %}
+                            <span class="text-gray-500">N/A ({{ booking.num_seats }} kursi)</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="space-y-1">
+                        <p><span class="font-semibold text-gray-700">Total Harga:</span> Rp {{ '{:,}'.format(booking.total_price)|replace(',', '.') }}</p>
+                        <p><span class="font-semibold text-gray-700">Kode Pembayaran:</span> {{ booking.payment_code }}</p>
+                        <p><span class="font-semibold text-gray-700">Status:</span>
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold uppercase"
+                                {% if booking.payment_status == 'paid' %}bg-green-100 text-green-600
+                                {% elif booking.payment_status == 'cancelled' %}bg-gray-100 text-gray-600
+                                {% else %}bg-red-100 text-red-600{% endif %}
+                                aria-label="Status: {{ booking.payment_status_display }}">
+                                {{ booking.payment_status_display }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                {% if booking.payment_status == 'paid' %}
+                <p class="mt-4 text-blue-600 text-sm"><i class="fas fa-info-circle mr-2" aria-hidden="true"></i>Booking sudah lunas. Hanya nama pelanggan yang dapat diubah.</p>
+                {% elif booking.payment_status == 'cancelled' %}
+                <p class="mt-4 text-yellow-600 text-sm"><i class="fas fa-exclamation-triangle mr-2" aria-hidden="true"></i>Booking sudah dibatalkan. Perubahan tidak dapat dilakukan.</p>
+                {% else %}
+                <p class="mt-4 text-blue-600 text-sm"><i class="fas fa-info-circle mr-2" aria-hidden="true"></i>Untuk mengubah jumlah atau pilihan kursi, batalkan booking ini dan buat pesanan baru.</p>
+                {% endif %}
+            </div>
+
+            <form action="{{ url_for('edit_booking', booking_id=booking.id) }}" method="POST" class="space-y-6" aria-label="Formulir Edit Pemesanan">
+                <div>
+                    <label for="customer_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Nama Pelanggan <span class="text-red-600">*</span>
+                    </label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200"
+                           id="customer_name" name="customer_name"
+                           value="{{ request.form.customer_name if request.form.get('customer_name') is defined else booking.customer_name }}"
+                           required aria-required="true" {% if booking.payment_status == 'cancelled' %}disabled aria-disabled="true"{% endif %}>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Jumlah Kursi (Hanya-baca)</label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-lg bg-gray-200 cursor-not-allowed"
+                           value="{{ booking.num_seats }}" disabled aria-disabled="true" aria-readonly="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Kursi Spesifik (Hanya-baca)</label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-lg bg-gray-200 cursor-not-allowed"
+                           value="{{ booking.booked_seat_ids|join(', ') if booking.booked_seat_ids else 'N/A' }}"
+                           disabled aria-disabled="true" aria-readonly="true">
+                </div>
+                <div class="flex justify-between mt-6">
+                    <a href="{{ url_for('index') }}"
+                       class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-800 rounded-lg hover:bg-gray-200 transition-colors duration-200"
+                       aria-label="Batalkan dan kembali ke daftar pemesanan">
+                        <i class="fas fa-times mr-2" aria-hidden="true"></i>Batal
+                    </a>
+                    <button type="submit"
+                            class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed"
+                            aria-label="Simpan Perubahan Nama"
+                            {% if booking.payment_status == 'cancelled' %}disabled aria-disabled="true"{% endif %}>
+                        <i class="fas fa-save mr-2" aria-hidden="true"></i>Simpan Perubahan Nama
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="flex items-center justify-center space-x-2">
+    <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+    <span>© {{ current_year }} TicketMaster - Edit Pemesanan</span>
+</div>
+{% endblock footer_text %}

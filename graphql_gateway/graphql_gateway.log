@@ -1,0 +1,1303 @@
+2025-06-09 14:19:40,790 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-09 14:19:40,790 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-09 14:19:40,802 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:19:41,635 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:19:41,639 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:19:42,775 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:42] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-06-09 14:19:42,880 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:42] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-06-09 14:19:42,915 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:42] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-06-09 14:19:42,975 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:42] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=j4T0HvfNQtLOcx83HYpH HTTP/1.1" 200 -
+2025-06-09 14:19:43,095 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:43] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-06-09 14:19:49,584 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:49] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-06-09 14:19:49,603 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:49] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-06-09 14:19:49,612 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:49] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-06-09 14:19:49,634 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:49] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=j4T0HvfNQtLOcx83HYpH HTTP/1.1[0m" 304 -
+2025-06-09 14:19:49,727 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:19:49] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-06-09 14:21:17,448 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:17] "GET / HTTP/1.1" 200 -
+2025-06-09 14:21:17,675 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:17] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-09 14:21:19,722 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:19] "GET /graphql HTTP/1.1" 200 -
+2025-06-09 14:21:20,735 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:20] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:21:29,787 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:29] "[33mPOST /graphq HTTP/1.1[0m" 404 -
+2025-06-09 14:21:32,427 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:32] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:21:33,801 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:33] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:21:38,830 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:38] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:21:43,847 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:43] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:21:48,901 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:48] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:21:54,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:21:54] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:00,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:00] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:06,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:06] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:12,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:12] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:13,046 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:13] "GET / HTTP/1.1" 200 -
+2025-06-09 14:22:13,273 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:13] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-09 14:22:18,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:18] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:24,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:24] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:30,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:30] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:36,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:36] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:42,804 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:48,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:48] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:53,825 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:22:59,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:22:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:05,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:11,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:17,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:23,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:29,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:35,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:41,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:47,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:53,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:23:59,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:23:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:05,833 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:11,803 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:17,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:23,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:29,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:35,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:41,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:47,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:53,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:24:59,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:24:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:05,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:11,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:17,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:23,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:29,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:35,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:41,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:47,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:53,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:25:59,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:25:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:05,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:11,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:17,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:23,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:29,821 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:35,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:41,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:47,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:53,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:26:59,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:26:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:05,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:11,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:17,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:23,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:29,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:35,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:41,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:47,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:53,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:27:59,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:27:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:05,804 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:11,867 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:17,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:23,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:29,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:35,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:41,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:47,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:53,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:28:59,821 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:28:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:05,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:11,804 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:17,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:23,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:29,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:35,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:41,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:47,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:53,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:29:59,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:29:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:05,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:11,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:17,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:23,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:29,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:35,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:41,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:47,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:53,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:30:59,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:30:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:05,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:11,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:17,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:23,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:29,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:35,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:41,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:47,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:53,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:31:59,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:31:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:05,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:11,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:17,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:23,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:29,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:35,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:41,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:47,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:53,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:32:59,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:32:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:05,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:11,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:17,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:23,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:29,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:35,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:41,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:47,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:53,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:33:59,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:33:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:05,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:11,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:17,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:23,826 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:29,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:35,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:41,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:47,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:53,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:34:59,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:34:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:05,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:11,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:17,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:23,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:29,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:35,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:41,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:47,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:53,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:35:59,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:35:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:05,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:11,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:17,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:23,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:29,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:35,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:41,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:47,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:53,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:36:59,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:36:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:05,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:11,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:17,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:23,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:29,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:34,201 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\templating.py', reloading
+2025-06-09 14:37:34,206 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jinja2\\__init__.py', reloading
+2025-06-09 14:37:34,208 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jinja2\\environment.py', reloading
+2025-06-09 14:37:34,257 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\typing.py', reloading
+2025-06-09 14:37:34,260 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\sansio\\response.py', reloading
+2025-06-09 14:37:34,271 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\__init__.py', reloading
+2025-06-09 14:37:34,272 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\headers.py', reloading
+2025-06-09 14:37:34,289 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\helpers.py', reloading
+2025-06-09 14:37:34,298 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\wrappers\\response.py', reloading
+2025-06-09 14:37:34,306 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\utils.py', reloading
+2025-06-09 14:37:34,324 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\structures.py', reloading
+2025-06-09 14:37:34,785 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:37:35,816 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:37:35,820 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:37:35,842 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\app.py', reloading
+2025-06-09 14:37:35,847 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:36,925 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:37:37,700 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:37:37,703 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:37:41,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:47,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:53,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:37:59,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:37:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:05,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:11,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:17,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:23,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:29,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:35,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:41,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:45,467 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\ctx.py', reloading
+2025-06-09 14:38:45,927 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:38:46,931 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:38:46,935 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:38:47,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:53,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:38:59,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:38:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:05,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:11,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:17,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:23,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:29,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:35,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:41,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:47,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:53,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:39:59,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:39:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:05,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:11,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:17,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:23,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:29,868 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:35,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:41,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:47,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:53,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:40:59,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:40:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:05,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:11,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:17,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:20,204 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\expression.py', reloading
+2025-06-09 14:41:20,207 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\_elements_constructors.py', reloading
+2025-06-09 14:41:20,213 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\coercions.py', reloading
+2025-06-09 14:41:20,227 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\exc.py', reloading
+2025-06-09 14:41:20,361 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:41:21,276 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:41:21,282 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:41:23,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:29,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:35,849 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:41,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:47,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:53,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:41:59,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:41:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:05,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:42:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:11,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:42:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:17,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:42:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:23,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:42:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:29,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:42:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:35,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:42:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:41,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:42:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:47,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:42:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:53,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:42:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:42:59,278 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\_internal.py', reloading
+2025-06-09 14:42:59,286 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\mixins.py', reloading
+2025-06-09 14:42:59,582 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:43:00,640 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:43:00,645 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:43:00,677 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:00] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:05,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:11,843 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:17,866 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:23,857 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:29,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:35,869 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:41,878 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:47,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:53,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:43:59,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:43:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:05,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:11,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:17,804 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:23,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:29,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:35,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:41,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:47,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:53,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:44:59,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:44:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:05,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:11,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:17,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:23,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:29,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:35,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:41,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:47,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:53,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:45:59,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:45:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:05,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:10,152 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\os.py', reloading
+2025-06-09 14:46:11,184 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:46:12,175 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:46:12,181 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:46:12,219 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:12] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:17,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:23,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:29,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:35,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:41,821 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:47,826 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:53,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:46:59,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:46:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:05,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:11,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:17,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:23,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:29,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:35,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:41,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:47,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:53,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:47:59,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:47:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:05,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:11,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:17,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:23,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:29,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:35,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:41,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:47,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:53,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:48:59,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:48:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:49:05,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:49:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:49:32,638 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-09 14:49:32,639 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-09 14:49:32,650 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:49:33,396 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:49:33,400 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:49:34,259 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\datetime.py', reloading
+2025-06-09 14:49:34,260 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\_pydatetime.py', reloading
+2025-06-09 14:49:34,278 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\__init__.py', reloading
+2025-06-09 14:49:34,297 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sansio\\app.py', reloading
+2025-06-09 14:49:34,306 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sansio\\scaffold.py', reloading
+2025-06-09 14:49:34,340 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\globals.py', reloading
+2025-06-09 14:49:34,342 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\wrappers.py', reloading
+2025-06-09 14:49:34,345 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\wrappers\\__init__.py', reloading
+2025-06-09 14:49:34,346 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\wrappers\\request.py', reloading
+2025-06-09 14:49:34,351 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\sansio\\request.py', reloading
+2025-06-09 14:49:34,354 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\json\\__init__.py', reloading
+2025-06-09 14:49:34,375 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\__init__.py', reloading
+2025-06-09 14:49:34,376 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\extension.py', reloading
+2025-06-09 14:49:34,392 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\types.py', reloading
+2025-06-09 14:49:34,395 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\type_api.py', reloading
+2025-06-09 14:49:34,409 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\base.py', reloading
+2025-06-09 14:49:34,559 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:49:35,722 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:49:35,727 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:49:35,754 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\string.py', reloading
+2025-06-09 14:49:35,757 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_caching\\__init__.py', reloading
+2025-06-09 14:49:35,765 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sessions.py', reloading
+2025-06-09 14:49:35,773 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\functools.py', reloading
+2025-06-09 14:49:35,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:49:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:49:35,985 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\__init__.py', reloading
+2025-06-09 14:49:35,987 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\base.py', reloading
+2025-06-09 14:49:36,004 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\reflection.py', reloading
+2025-06-09 14:49:36,823 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:49:37,586 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:49:37,590 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:49:37,926 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:49:37] "GET / HTTP/1.1" 200 -
+2025-06-09 14:49:41,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:49:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:49:47,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:49:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:49:53,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:49:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:49:59,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:49:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:50:05,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:50:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 14:50:09,124 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres)\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 14:50:09,125 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres)\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 14:50:09,125 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres)\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 14:50:09,128 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres)\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 14:50:09,729 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:50:10,497 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:50:10,501 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:50:11,541 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres)\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 14:50:11,541 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres)\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 14:50:11,542 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres)\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 14:50:11,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:50:11] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 14:50:12,570 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:50:13,420 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:50:13,424 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:50:34,589 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres)\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 14:50:34,589 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres)\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 14:50:35,586 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 14:50:36,534 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 14:50:36,539 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 14:53:41,278 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 14:53:41] "GET / HTTP/1.1" 200 -
+2025-06-09 15:00:03,657 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\logging\\__init__.py', reloading
+2025-06-09 15:00:03,781 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:00:04,722 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:00:04,728 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:12:34,795 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\routing\\map.py', reloading
+2025-06-09 15:12:35,244 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:12:36,151 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:12:36,155 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:22:11,470 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\_strptime.py', reloading
+2025-06-09 15:22:12,396 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:22:13,354 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:22:13,358 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:34:23,731 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\posixpath.py', reloading
+2025-06-09 15:34:23,875 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:34:24,938 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:34:24,946 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:38:52,186 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\app.py', reloading
+2025-06-09 15:38:52,637 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:38:53,483 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:38:53,487 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:39:09,128 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\types.py', reloading
+2025-06-09 15:39:09,183 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\io.py', reloading
+2025-06-09 15:39:09,214 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\typing.py', reloading
+2025-06-09 15:39:09,271 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\typing_extensions.py', reloading
+2025-06-09 15:39:09,618 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:39:10,485 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:39:10,490 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:40:22,128 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\ctx.py', reloading
+2025-06-09 15:40:22,739 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:40:23,680 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:40:23,685 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:40:43,191 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\local.py', reloading
+2025-06-09 15:40:43,804 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:40:44,673 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:40:44,677 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:42:37,195 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\session.py', reloading
+2025-06-09 15:42:37,989 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:42:38,874 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:42:38,878 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:47:57,169 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\middleware\\exceptions.py', reloading
+2025-06-09 15:47:57,201 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\_exception_handler.py', reloading
+2025-06-09 15:47:57,216 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\types.py', reloading
+2025-06-09 15:47:57,234 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\requests.py', reloading
+2025-06-09 15:47:57,263 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\responses.py', reloading
+2025-06-09 15:47:57,292 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\websockets.py', reloading
+2025-06-09 15:47:57,308 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\exceptions.py', reloading
+2025-06-09 15:47:57,331 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\background.py', reloading
+2025-06-09 15:47:57,601 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:47:58,438 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:47:58,443 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:47:58,481 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\events.py', reloading
+2025-06-09 15:47:59,555 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:48:00,361 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:48:00,366 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:54:59,753 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\typing.py', reloading
+2025-06-09 15:54:59,755 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\sansio\\response.py', reloading
+2025-06-09 15:54:59,769 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\__init__.py', reloading
+2025-06-09 15:54:59,770 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\headers.py', reloading
+2025-06-09 15:55:00,282 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:55:01,235 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:55:01,240 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 15:57:48,188 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\json\\__init__.py', reloading
+2025-06-09 15:57:48,189 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\wrappers.py', reloading
+2025-06-09 15:57:48,192 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\wrappers\\__init__.py', reloading
+2025-06-09 15:57:48,193 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\wrappers\\response.py', reloading
+2025-06-09 15:57:48,207 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\_typing.py', reloading
+2025-06-09 15:57:48,214 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\operators.py', reloading
+2025-06-09 15:57:48,229 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\lambdas.py', reloading
+2025-06-09 15:57:48,279 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\helpers.py', reloading
+2025-06-09 15:57:48,734 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 15:57:49,637 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 15:57:49,641 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:15:08,040 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-09 16:15:08,041 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-09 16:15:08,059 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:15:09,602 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:15:09,608 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:18:18,529 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\compiler.py', reloading
+2025-06-09 16:18:18,619 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\_orm_types.py', reloading
+2025-06-09 16:18:19,361 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:18:21,207 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:18:21,213 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:29:40,788 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\templating.py', reloading
+2025-06-09 16:29:40,789 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jinja2\\environment.py', reloading
+2025-06-09 16:29:41,738 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:29:43,681 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:29:43,691 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:35:53,284 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\__init__.py', reloading
+2025-06-09 16:35:53,294 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\__init__.py', reloading
+2025-06-09 16:35:53,296 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\__init__.py', reloading
+2025-06-09 16:35:53,298 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_caching\\__init__.py', reloading
+2025-06-09 16:35:53,311 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\logging\\__init__.py', reloading
+2025-06-09 16:35:53,317 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\utils.py', reloading
+2025-06-09 16:35:53,320 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\config.py', reloading
+2025-06-09 16:35:53,322 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\globals.py', reloading
+2025-06-09 16:35:53,327 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sansio\\app.py', reloading
+2025-06-09 16:35:53,331 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sansio\\scaffold.py', reloading
+2025-06-09 16:35:53,335 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jinja2\\__init__.py', reloading
+2025-06-09 16:35:53,341 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\extension.py', reloading
+2025-06-09 16:35:53,342 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\event\\__init__.py', reloading
+2025-06-09 16:35:53,344 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\__init__.py', reloading
+2025-06-09 16:35:53,346 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\model.py', reloading
+2025-06-09 16:35:53,346 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\query.py', reloading
+2025-06-09 16:35:53,347 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\table.py', reloading
+2025-06-09 16:35:53,347 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\os.py', reloading
+2025-06-09 16:35:53,352 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\types.py', reloading
+2025-06-09 16:35:53,353 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\type_api.py', reloading
+2025-06-09 16:35:53,355 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\base.py', reloading
+2025-06-09 16:35:53,362 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\cache_key.py', reloading
+2025-06-09 16:35:53,368 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\visitors.py', reloading
+2025-06-09 16:35:53,373 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\util\\__init__.py', reloading
+2025-06-09 16:35:53,374 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\util\\typing.py', reloading
+2025-06-09 16:35:53,375 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\elements.py', reloading
+2025-06-09 16:35:53,376 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\interfaces.py', reloading
+2025-06-09 16:35:53,377 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\__init__.py', reloading
+2025-06-09 16:35:53,380 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\inspection.py', reloading
+2025-06-09 16:35:53,381 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\schema.py', reloading
+2025-06-09 16:35:53,388 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\__init__.py', reloading
+2025-06-09 16:35:53,403 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\schema.py', reloading
+2025-06-09 16:35:53,410 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\roles.py', reloading
+2025-06-09 16:35:53,410 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\selectable.py', reloading
+2025-06-09 16:35:53,415 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\reflection.py', reloading
+2025-06-09 16:35:53,419 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\traversals.py', reloading
+2025-06-09 16:35:53,420 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\event\\registry.py', reloading
+2025-06-09 16:35:53,422 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\util\\_collections.py', reloading
+2025-06-09 16:35:53,423 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\util\\langhelpers.py', reloading
+2025-06-09 16:35:53,425 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\util\\_py_collections.py', reloading
+2025-06-09 16:35:53,426 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\annotation.py', reloading
+2025-06-09 16:35:53,427 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\mapper.py', reloading
+2025-06-09 16:35:53,429 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\base.py', reloading
+2025-06-09 16:35:53,432 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\decl_api.py', reloading
+2025-06-09 16:35:53,433 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\interfaces.py', reloading
+2025-06-09 16:35:53,438 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\query.py', reloading
+2025-06-09 16:35:53,440 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\scoping.py', reloading
+2025-06-09 16:35:53,442 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\session.py', reloading
+2025-06-09 16:35:53,444 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\state.py', reloading
+2025-06-09 16:35:53,446 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\_typing.py', reloading
+2025-06-09 16:35:53,448 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\log.py', reloading
+2025-06-09 16:35:53,451 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\posixpath.py', reloading
+2025-06-09 16:35:53,465 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\base.py', reloading
+2025-06-09 16:35:53,468 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\mixins.py', reloading
+2025-06-09 16:35:53,469 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\structures.py', reloading
+2025-06-09 16:35:53,471 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\_internal.py', reloading
+2025-06-09 16:35:53,473 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\wrappers\\request.py', reloading
+2025-06-09 16:35:53,476 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\sansio\\request.py', reloading
+2025-06-09 16:35:53,479 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\datetime.py', reloading
+2025-06-09 16:35:53,480 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\_pydatetime.py', reloading
+2025-06-09 16:35:53,658 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sessions.py', reloading
+2025-06-09 16:35:53,672 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\random.py', reloading
+2025-06-09 16:35:53,673 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\string.py', reloading
+2025-06-09 16:35:53,675 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\functools.py', reloading
+2025-06-09 16:35:53,684 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\exc.py', reloading
+2025-06-09 16:35:53,690 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\expression.py', reloading
+2025-06-09 16:35:53,705 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\coercions.py', reloading
+2025-06-09 16:35:53,741 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\util.py', reloading
+2025-06-09 16:35:53,745 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\sqltypes.py', reloading
+2025-06-09 16:35:53,750 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\row.py', reloading
+2025-06-09 16:35:53,752 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\_py_row.py', reloading
+2025-06-09 16:35:53,757 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\_elements_constructors.py', reloading
+2025-06-09 16:35:53,758 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\__init__.py', reloading
+2025-06-09 16:35:53,759 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\__init__.py', reloading
+2025-06-09 16:35:53,760 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\utils\\module_loading.py', reloading
+2025-06-09 16:35:53,761 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\__init__.py', reloading
+2025-06-09 16:35:53,762 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\enum.py', reloading
+2025-06-09 16:35:53,764 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\field.py', reloading
+2025-06-09 16:35:53,765 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\inputobjecttype.py', reloading
+2025-06-09 16:35:53,767 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\interface.py', reloading
+2025-06-09 16:35:53,769 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\objecttype.py', reloading
+2025-06-09 16:35:53,770 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\scalars.py', reloading
+2025-06-09 16:35:53,771 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\schema.py', reloading
+2025-06-09 16:35:53,771 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\structures.py', reloading
+2025-06-09 16:35:53,772 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\union.py', reloading
+2025-06-09 16:35:53,774 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\base.py', reloading
+2025-06-09 16:35:53,774 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\utils.py', reloading
+2025-06-09 16:35:53,775 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\utils\\subclass_with_meta.py', reloading
+2025-06-09 16:35:53,776 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\utils\\trim_docstring.py', reloading
+2025-06-09 16:35:53,777 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\language\\ast.py', reloading
+2025-06-09 16:35:53,779 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\unmountedtype.py', reloading
+2025-06-09 16:35:53,780 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\utils\\orderedtype.py', reloading
+2025-06-09 16:35:53,781 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\mountedtype.py', reloading
+2025-06-09 16:35:53,782 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\graphql.py', reloading
+2025-06-09 16:35:53,783 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphene\\types\\definitions.py', reloading
+2025-06-09 16:35:53,783 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\pyutils\\__init__.py', reloading
+2025-06-09 16:35:53,784 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\error\\__init__.py', reloading
+2025-06-09 16:35:53,785 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\language\\__init__.py', reloading
+2025-06-09 16:35:53,785 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\__init__.py', reloading
+2025-06-09 16:35:53,786 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\get_introspection_query.py', reloading
+2025-06-09 16:35:53,786 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\type\\__init__.py', reloading
+2025-06-09 16:35:53,787 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\execution\\__init__.py', reloading
+2025-06-09 16:35:53,788 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\execution\\execute.py', reloading
+2025-06-09 16:35:53,788 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\type\\schema.py', reloading
+2025-06-09 16:35:53,790 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\type\\definition.py', reloading
+2025-06-09 16:35:53,792 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\type\\directives.py', reloading
+2025-06-09 16:35:53,793 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\type\\scalars.py', reloading
+2025-06-09 16:35:53,796 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\language\\source.py', reloading
+2025-06-09 16:35:53,797 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\pyutils\\awaitable_or_value.py', reloading
+2025-06-09 16:35:53,798 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\pyutils\\path.py', reloading
+2025-06-09 16:35:53,799 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\execution\\middleware.py', reloading
+2025-06-09 16:35:53,799 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\error\\graphql_error.py', reloading
+2025-06-09 16:35:54,084 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:35:56,038 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:35:56,048 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:46:55,648 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-09 16:46:55,649 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-09 16:46:55,676 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:46:57,182 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:46:57,189 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:47:06,350 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 16:47:06] "GET / HTTP/1.1" 200 -
+2025-06-09 16:47:13,034 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 16:47:13] "GET /graphql HTTP/1.1" 200 -
+2025-06-09 16:47:14,050 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\app.py', reloading
+2025-06-09 16:47:14,057 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 16:47:14] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 16:47:14,409 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:47:16,155 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:47:16,165 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:48:31,251 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\session.py', reloading
+2025-06-09 16:48:31,565 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:48:33,364 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:48:33,373 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:48:33,435 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\traitlets\\traitlets.py', reloading
+2025-06-09 16:48:33,478 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\traitlets\\_version.py', reloading
+2025-06-09 16:48:33,493 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\traitlets\\utils\\bunch.py', reloading
+2025-06-09 16:48:33,509 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\traitlets\\utils\\decorators.py', reloading
+2025-06-09 16:48:33,526 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\traitlets\\utils\\importstring.py', reloading
+2025-06-09 16:48:33,544 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\wcwidth\\__init__.py', reloading
+2025-06-09 16:48:33,587 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\wcwidth\\wcwidth.py', reloading
+2025-06-09 16:48:33,616 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\wcwidth\\unicode_versions.py', reloading
+2025-06-09 16:48:33,660 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\zmq\\constants.py', reloading
+2025-06-09 16:48:33,703 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\zmq\\error.py', reloading
+2025-06-09 16:48:33,736 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\zmq\\sugar\\context.py', reloading
+2025-06-09 16:48:33,759 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\zmq\\sugar\\frame.py', reloading
+2025-06-09 16:48:33,777 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\zmq\\sugar\\poll.py', reloading
+2025-06-09 16:48:33,795 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\zmq\\sugar\\socket.py', reloading
+2025-06-09 16:48:33,833 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\zmq\\sugar\\tracker.py', reloading
+2025-06-09 16:48:33,867 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\zmq\\sugar\\version.py', reloading
+2025-06-09 16:48:33,910 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python313\\site-packages\\pythonwin\\pywin\\__init__.py', reloading
+2025-06-09 16:48:33,931 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\altair\\__init__.py', reloading
+2025-06-09 16:48:33,970 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\altair\\vegalite\\__init__.py', reloading
+2025-06-09 16:48:33,990 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\altair\\vegalite\\v5\\__init__.py', reloading
+2025-06-09 16:48:34,036 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\altair\\vegalite\\v5\\api.py', reloading
+2025-06-09 16:48:34,121 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\altair\\vegalite\\v5\\schema\\__init__.py', reloading
+2025-06-09 16:48:34,154 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\altair\\vegalite\\v5\\schema\\channels.py', reloading
+2025-06-09 16:48:34,292 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\altair\\vegalite\\v5\\schema\\_typing.py', reloading
+2025-06-09 16:48:34,365 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\altair\\vegalite\\v5\\schema\\core.py', reloading
+2025-06-09 16:48:34,561 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:48:36,241 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:48:36,248 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:48:36,289 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\click\\formatting.py', reloading
+2025-06-09 16:48:36,306 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\click\\globals.py', reloading
+2025-06-09 16:48:36,327 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\click\\parser.py', reloading
+2025-06-09 16:48:36,358 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\click\\termui.py', reloading
+2025-06-09 16:48:36,383 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\click\\types.py', reloading
+2025-06-09 16:48:36,415 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\click\\utils.py', reloading
+2025-06-09 16:48:36,442 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\contourpy\\__init__.py', reloading
+2025-06-09 16:48:36,507 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\contourpy\\_version.py', reloading
+2025-06-09 16:48:36,526 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\contourpy\\convert.py', reloading
+2025-06-09 16:48:36,552 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\contourpy\\dechunk.py', reloading
+2025-06-09 16:48:36,573 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\cycler\\__init__.py', reloading
+2025-06-09 16:48:36,629 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\blueprints.py', reloading
+2025-06-09 16:48:36,651 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sansio\\blueprints.py', reloading
+2025-06-09 16:48:36,678 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\cli.py', reloading
+2025-06-09 16:48:36,722 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\debughelpers.py', reloading
+2025-06-09 16:48:36,759 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\logging.py', reloading
+2025-06-09 16:48:36,804 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\signals.py', reloading
+2025-06-09 16:48:36,829 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\testing.py', reloading
+2025-06-09 16:48:36,859 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\views.py', reloading
+2025-06-09 16:48:36,879 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\__main__.py', reloading
+2025-06-09 16:48:36,951 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\fontTools\\__init__.py', reloading
+2025-06-09 16:48:36,975 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\fontTools\\misc\\loggingTools.py', reloading
+2025-06-09 16:48:36,999 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\git\\__init__.py', reloading
+2025-06-09 16:48:37,055 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\gitdb\\util.py', reloading
+2025-06-09 16:48:37,089 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\git\\exc.py', reloading
+2025-06-09 16:48:37,110 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\gitdb\\exc.py', reloading
+2025-06-09 16:48:37,132 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\git\\types.py', reloading
+2025-06-09 16:48:37,154 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\git\\compat.py', reloading
+2025-06-09 16:48:37,180 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\git\\config.py', reloading
+2025-06-09 16:48:37,205 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\git\\objects\\__init__.py', reloading
+2025-06-09 16:48:37,228 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\git\\objects\\blob.py', reloading
+2025-06-09 16:48:37,253 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\git\\objects\\commit.py', reloading
+2025-06-09 16:48:37,280 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\git\\objects\\base.py', reloading
+2025-06-09 16:48:37,426 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:48:39,000 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:48:39,010 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:48:39,057 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\introspection_from_schema.py', reloading
+2025-06-09 16:48:39,074 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\build_client_schema.py', reloading
+2025-06-09 16:48:39,095 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\build_ast_schema.py', reloading
+2025-06-09 16:48:39,120 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\extend_schema.py', reloading
+2025-06-09 16:48:39,140 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\lexicographic_sort_schema.py', reloading
+2025-06-09 16:48:39,161 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\print_schema.py', reloading
+2025-06-09 16:48:39,182 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\type_from_ast.py', reloading
+2025-06-09 16:48:39,201 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\ast_to_dict.py', reloading
+2025-06-09 16:48:39,220 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\value_from_ast.py', reloading
+2025-06-09 16:48:39,238 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\value_from_ast_untyped.py', reloading
+2025-06-09 16:48:39,259 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\ast_from_value.py', reloading
+2025-06-09 16:48:39,286 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\type_info.py', reloading
+2025-06-09 16:48:39,306 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\coerce_input_value.py', reloading
+2025-06-09 16:48:39,322 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\concat_ast.py', reloading
+2025-06-09 16:48:39,341 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\separate_operations.py', reloading
+2025-06-09 16:48:39,366 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\strip_ignored_characters.py', reloading
+2025-06-09 16:48:39,386 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\type_comparators.py', reloading
+2025-06-09 16:48:39,404 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\assert_valid_name.py', reloading
+2025-06-09 16:48:39,426 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\utilities\\find_breaking_changes.py', reloading
+2025-06-09 16:48:39,508 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\type\\introspection.py', reloading
+2025-06-09 16:48:39,550 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\type\\validate.py', reloading
+2025-06-09 16:48:39,572 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\type\\assert_name.py', reloading
+2025-06-09 16:48:39,606 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\__init__.py', reloading
+2025-06-09 16:48:39,636 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\validate.py', reloading
+2025-06-09 16:48:39,665 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\validation_context.py', reloading
+2025-06-09 16:48:39,680 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\__init__.py', reloading
+2025-06-09 16:48:39,700 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\specified_rules.py', reloading
+2025-06-09 16:48:39,721 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\executable_definitions.py', reloading
+2025-06-09 16:48:39,741 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\fields_on_correct_type.py', reloading
+2025-06-09 16:48:39,759 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\fragments_on_composite_types.py', reloading
+2025-06-09 16:48:39,779 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\known_argument_names.py', reloading
+2025-06-09 16:48:39,797 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\known_directives.py', reloading
+2025-06-09 16:48:39,813 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\known_fragment_names.py', reloading
+2025-06-09 16:48:39,833 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\known_type_names.py', reloading
+2025-06-09 16:48:39,854 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\lone_anonymous_operation.py', reloading
+2025-06-09 16:48:39,876 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\no_fragment_cycles.py', reloading
+2025-06-09 16:48:39,896 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\no_undefined_variables.py', reloading
+2025-06-09 16:48:39,912 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\no_unused_fragments.py', reloading
+2025-06-09 16:48:39,933 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\no_unused_variables.py', reloading
+2025-06-09 16:48:39,955 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\overlapping_fields_can_be_merged.py', reloading
+2025-06-09 16:48:39,977 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\possible_fragment_spreads.py', reloading
+2025-06-09 16:48:39,997 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\provided_required_arguments.py', reloading
+2025-06-09 16:48:40,017 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\scalar_leafs.py', reloading
+2025-06-09 16:48:40,039 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\graphql\\validation\\rules\\single_field_subscriptions.py', reloading
+2025-06-09 16:48:40,179 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:48:41,774 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:48:41,788 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:48:41,848 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\narwhals\\expr.py', reloading
+2025-06-09 16:48:41,881 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\narwhals\\functions.py', reloading
+2025-06-09 16:48:41,902 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\narwhals\\schema.py', reloading
+2025-06-09 16:48:41,938 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\narwhals\\series.py', reloading
+2025-06-09 16:48:41,970 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\narwhals\\translate.py', reloading
+2025-06-09 16:48:41,998 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\narwhals\\utils.py', reloading
+2025-06-09 16:48:42,228 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\numpy\\_typing\\_extended_precision.py', reloading
+2025-06-09 16:48:42,951 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:48:44,562 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:48:44,570 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:48:44,628 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\io\\__init__.py', reloading
+2025-06-09 16:48:44,657 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\__init__.py', reloading
+2025-06-09 16:48:44,678 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_misc.py', reloading
+2025-06-09 16:48:44,743 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_basic.py', reloading
+2025-06-09 16:48:44,778 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp.py', reloading
+2025-06-09 16:48:44,802 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp_lu.py', reloading
+2025-06-09 16:48:44,827 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp_ldl.py', reloading
+2025-06-09 16:48:44,847 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp_cholesky.py', reloading
+2025-06-09 16:48:44,865 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp_qr.py', reloading
+2025-06-09 16:48:44,888 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp_qz.py', reloading
+2025-06-09 16:48:44,914 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp_svd.py', reloading
+2025-06-09 16:48:44,936 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp_schur.py', reloading
+2025-06-09 16:48:44,956 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp_polar.py', reloading
+2025-06-09 16:48:44,975 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_matfuncs.py', reloading
+2025-06-09 16:48:45,002 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\blas.py', reloading
+2025-06-09 16:48:45,035 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\lapack.py', reloading
+2025-06-09 16:48:45,072 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_special_matrices.py', reloading
+2025-06-09 16:48:45,108 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_solvers.py', reloading
+2025-06-09 16:48:45,128 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_procrustes.py', reloading
+2025-06-09 16:48:45,145 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_sketches.py', reloading
+2025-06-09 16:48:45,163 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\linalg\\_decomp_cossin.py', reloading
+2025-06-09 16:48:45,184 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\misc\\__init__.py', reloading
+2025-06-09 16:48:45,214 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\misc\\_common.py', reloading
+2025-06-09 16:48:45,232 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\ndimage\\__init__.py', reloading
+2025-06-09 16:48:45,261 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\ndimage\\_filters.py', reloading
+2025-06-09 16:48:45,289 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\ndimage\\_fourier.py', reloading
+2025-06-09 16:48:45,315 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\ndimage\\_interpolation.py', reloading
+2025-06-09 16:48:45,342 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\ndimage\\_measurements.py', reloading
+2025-06-09 16:48:45,386 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\ndimage\\_morphology.py', reloading
+2025-06-09 16:48:45,428 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\odr\\__init__.py', reloading
+2025-06-09 16:48:45,455 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\odr\\_odrpack.py', reloading
+2025-06-09 16:48:45,478 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\odr\\_models.py', reloading
+2025-06-09 16:48:45,502 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\optimize\\__init__.py', reloading
+2025-06-09 16:48:45,540 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\optimize\\_optimize.py', reloading
+2025-06-09 16:48:45,575 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\optimize\\_minimize.py', reloading
+2025-06-09 16:48:45,730 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:48:47,503 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:48:47,513 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 16:48:47,573 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\__config__.py', reloading
+2025-06-09 16:48:47,591 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy\\__init__.py', reloading
+2025-06-09 16:48:47,609 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\smmap\\__init__.py', reloading
+2025-06-09 16:48:47,623 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sniffio\\__init__.py', reloading
+2025-06-09 16:48:47,640 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sniffio\\_impl.py', reloading
+2025-06-09 16:48:47,746 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\result.py', reloading
+2025-06-09 16:48:47,856 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\create.py', reloading
+2025-06-09 16:48:47,877 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\mock.py', reloading
+2025-06-09 16:48:47,900 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\cursor.py', reloading
+2025-06-09 16:48:47,965 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\engine\\url.py', reloading
+2025-06-09 16:48:47,999 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\pool\\__init__.py', reloading
+2025-06-09 16:48:48,021 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\pool\\impl.py', reloading
+2025-06-09 16:48:48,047 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\pool\\base.py', reloading
+2025-06-09 16:48:48,077 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\ddl.py', reloading
+2025-06-09 16:48:48,185 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\_selectable_constructors.py', reloading
+2025-06-09 16:48:48,306 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\dml.py', reloading
+2025-06-09 16:48:48,342 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\_dml_constructors.py', reloading
+2025-06-09 16:48:48,369 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\functions.py', reloading
+2025-06-09 16:48:48,503 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\__init__.py', reloading
+2025-06-09 16:48:48,519 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\statsmodels\\__init__.py', reloading
+2025-06-09 16:48:48,535 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\statsmodels\\_version.py', reloading
+2025-06-09 16:48:48,693 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 16:48:50,530 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 16:48:50,537 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 17:07:12,272 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\helpers.py', reloading
+2025-06-09 17:07:12,516 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\_typing.py', reloading
+2025-06-09 17:07:12,536 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\operators.py', reloading
+2025-06-09 17:07:12,621 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\lambdas.py', reloading
+2025-06-09 17:07:13,166 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 17:07:15,210 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 17:07:15,224 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 17:36:11,902 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\wrappers\\__init__.py', reloading
+2025-06-09 17:36:11,904 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\wrappers\\response.py', reloading
+2025-06-09 17:36:11,950 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\sansio\\response.py', reloading
+2025-06-09 17:36:12,526 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 17:36:14,271 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 17:36:14,280 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 17:36:36,108 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\typing.py', reloading
+2025-06-09 17:36:36,113 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\__init__.py', reloading
+2025-06-09 17:36:36,123 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\headers.py', reloading
+2025-06-09 17:36:36,165 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\globals.py', reloading
+2025-06-09 17:36:36,176 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\wrappers.py', reloading
+2025-06-09 17:36:36,181 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\wrappers\\request.py', reloading
+2025-06-09 17:36:36,198 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\sansio\\request.py', reloading
+2025-06-09 17:36:36,214 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\utils.py', reloading
+2025-06-09 17:36:36,251 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\datastructures\\structures.py', reloading
+2025-06-09 17:36:36,302 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\templating.py', reloading
+2025-06-09 17:36:36,310 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jinja2\\__init__.py', reloading
+2025-06-09 17:36:36,314 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jinja2\\environment.py', reloading
+2025-06-09 17:36:36,541 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 17:36:38,382 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 17:36:38,391 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 17:36:38,609 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\werkzeug\\_internal.py', reloading
+2025-06-09 17:36:38,707 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\json\\__init__.py', reloading
+2025-06-09 17:36:39,522 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 17:36:41,157 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 17:36:41,167 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 18:10:56,189 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\app.py', reloading
+2025-06-09 18:10:56,193 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jinja2\\loaders.py', reloading
+2025-06-09 18:10:57,213 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 18:10:59,016 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 18:10:59,023 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 18:23:24,586 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-09 18:23:24,587 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-09 18:23:24,597 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 18:23:25,338 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 18:23:25,342 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 18:23:30,533 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 18:23:30] "GET / HTTP/1.1" 200 -
+2025-06-09 18:26:26,131 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 18:26:26] "GET /graphql HTTP/1.1" 200 -
+2025-06-09 18:26:26,870 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 18:26:26] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 18:26:33,690 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 18:26:33] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 18:26:35,123 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 18:26:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 18:26:57,341 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 18:26:57] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 18:27:00,751 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 18:27:00] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 18:27:01,313 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 18:27:01] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 18:27:01,470 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 18:27:01] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:00:42,011 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\templating.py', reloading
+2025-06-09 19:00:42,012 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jinja2\\environment.py', reloading
+2025-06-09 19:00:42,689 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:00:43,712 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:00:43,716 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:10:30,286 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-09 19:10:30,286 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-09 19:10:30,297 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:10:31,193 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:10:31,197 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:10:42,649 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\__init__.py', reloading
+2025-06-09 19:10:42,657 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\extension.py', reloading
+2025-06-09 19:10:42,709 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\__init__.py', reloading
+2025-06-09 19:10:42,755 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sansio\\app.py', reloading
+2025-06-09 19:10:42,770 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sansio\\scaffold.py', reloading
+2025-06-09 19:10:42,881 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\__init__.py', reloading
+2025-06-09 19:10:42,895 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\schema.py', reloading
+2025-06-09 19:10:42,906 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\schema.py', reloading
+2025-06-09 19:10:43,004 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\base.py', reloading
+2025-06-09 19:10:43,033 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\event\\__init__.py', reloading
+2025-06-09 19:10:43,036 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\util\\__init__.py', reloading
+2025-06-09 19:10:43,059 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\util\\_collections.py', reloading
+2025-06-09 19:10:43,079 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\util\\_py_collections.py', reloading
+2025-06-09 19:10:43,100 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\util\\typing.py', reloading
+2025-06-09 19:10:43,122 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\event\\registry.py', reloading
+2025-06-09 19:10:43,127 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\__init__.py', reloading
+2025-06-09 19:10:43,133 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\visitors.py', reloading
+2025-06-09 19:10:43,149 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\inspection.py', reloading
+2025-06-09 19:10:43,158 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_sqlalchemy\\query.py', reloading
+2025-06-09 19:10:43,162 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\__init__.py', reloading
+2025-06-09 19:10:43,175 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\orm\\query.py', reloading
+2025-06-09 19:10:43,209 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\selectable.py', reloading
+2025-06-09 19:10:43,439 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:10:44,981 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:10:44,989 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:10:55,647 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\ntpath.py', reloading
+2025-06-09 19:10:56,148 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:10:57,141 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:10:57,144 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:11:01,959 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres) #2\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 19:11:02,018 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\functools.py', reloading
+2025-06-09 19:11:02,034 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sessions.py', reloading
+2025-06-09 19:11:02,297 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:11:03,279 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:11:03,285 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:11:12,128 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\expression.py', reloading
+2025-06-09 19:11:12,133 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\_elements_constructors.py', reloading
+2025-06-09 19:11:12,139 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\coercions.py', reloading
+2025-06-09 19:11:12,163 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\exc.py', reloading
+2025-06-09 19:11:12,383 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:11:13,208 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:11:13,212 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:11:39,329 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\types.py', reloading
+2025-06-09 19:11:39,331 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\type_api.py', reloading
+2025-06-09 19:11:39,350 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sqlalchemy\\sql\\sqltypes.py', reloading
+2025-06-09 19:11:40,388 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:11:41,300 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:11:41,303 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:13:15,921 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\app.py', reloading
+2025-06-09 19:13:15,925 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:13:15] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:13:16,620 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:13:17,687 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:13:17,693 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:13:17,722 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:13:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:13:18,337 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:13:18] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:13:27,376 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:13:27] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:13:28,423 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:13:28] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:13:28,609 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:13:28] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:13:28,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:13:28] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:13:33,843 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:13:33] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:13:34,363 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:13:34] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:40,347 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:40] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:41,525 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:41,716 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:42,028 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:42,195 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:42,348 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:42,513 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:42,685 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:48,211 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:48] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:48,359 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:48] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:48,512 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:48] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:48,672 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:48] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:48,845 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:48] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:51,606 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:51] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:51,865 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:51] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:15:57,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:15:57] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:02,071 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:02] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:03,975 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:03] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:06,455 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:06] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:09,135 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:09] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:12,264 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:12] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:17,809 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:23,791 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:24,314 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:24] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:24,540 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:24] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:26,623 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:26] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:26,693 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:26] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:26,859 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:26] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:27,020 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:27] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:31,634 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:31] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:36,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:36] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:42,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:48,840 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:48] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:16:54,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:16:54] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:00,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:00] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:06,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:06] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:12,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:12] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:18,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:18] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:24,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:24] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:30,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:30] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:36,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:36] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:42,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:48,819 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:48] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:17:54,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:17:54] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:00,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:00] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:06,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:06] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:12,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:12] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:18,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:18] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:24,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:24] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:30,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:30] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:36,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:36] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:41,321 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:41,826 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:41,861 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:42,034 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:42,197 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:42,379 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:42] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:46,838 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:46] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:51,466 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:51] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:54,052 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:54] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:54,964 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:54] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:55,355 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:55] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:55,518 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:55] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:18:56,479 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:18:56] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:01,493 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:01] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:06,824 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:06] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:12,745 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:12] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:17,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:23,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:29,825 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:35,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:41,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:47,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:47] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:53,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:53] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:19:59,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:19:59] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:20:05,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:20:05] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:20:11,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:20:11] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:20:17,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:20:17] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:20:23,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:20:23] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:20:29,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:20:29] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:20:35,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:20:35] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:20:41,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:20:41] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:22:02,438 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:02] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:02,636 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:02] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:02,683 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:02] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:02,684 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:02] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:04,978 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:04] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:07,649 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:07] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:13,125 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:13] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:19,123 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:19] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:24,812 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:24] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:30,131 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:30] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:35,200 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:35] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:41,116 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:41] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:46,816 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:46] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:53,127 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:53] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:22:58,803 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:22:58] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:05,144 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:05] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:11,118 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:11] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:16,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:16] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:23,111 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:23] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:28,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:28] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:35,116 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:35] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:41,120 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:41] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:46,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:46] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:53,112 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:53] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:23:58,807 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:23:58] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:05,125 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:05] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:11,119 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:11] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:16,805 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:16] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:23,114 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:23] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:25,660 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:25] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:28,424 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:28] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:34,127 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:34] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:40,111 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:40] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:45,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:45] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:52,122 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:52] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:24:57,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:24:57] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:04,121 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:04] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:10,123 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:10] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:15,811 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:15] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:22,110 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:22] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:27,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:27] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:34,113 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:34] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:40,117 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:40] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:45,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:45] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:52,112 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:52] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:25:57,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:25:57] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:04,114 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:04] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:10,128 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:10] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:15,808 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:15] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:22,114 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:22] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:27,815 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:27] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:31,645 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\os.py', reloading
+2025-06-09 19:26:32,386 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:26:33,394 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:26:33,399 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:26:34,115 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:34] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:40,111 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:40] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:45,803 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:45] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:48,070 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\__init__.py', reloading
+2025-06-09 19:26:48,072 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\__init__.py', reloading
+2025-06-09 19:26:48,074 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\core.py', reloading
+2025-06-09 19:26:48,079 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\core.py', reloading
+2025-06-09 19:26:48,082 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\decorator.py', reloading
+2025-06-09 19:26:48,083 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\decorator.py', reloading
+2025-06-09 19:26:48,086 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\extension.py', reloading
+2025-06-09 19:26:48,087 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\extension.py', reloading
+2025-06-09 19:26:48,090 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\version.py', reloading
+2025-06-09 19:26:48,091 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask_cors\\version.py', reloading
+2025-06-09 19:26:48,556 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:26:49,710 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:26:49,717 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:26:52,118 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:52] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:26:57,817 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:26:57] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:27:04,127 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:27:04] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:27:04,294 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\blueprints.py', reloading
+2025-06-09 19:27:04,296 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\sansio\\blueprints.py', reloading
+2025-06-09 19:27:04,886 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:27:05,870 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:27:05,874 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:27:10,111 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:27:10] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:27:15,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:27:15] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:27:17,467 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres) #2\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 19:27:17,467 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres) #2\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 19:27:17,468 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres) #2\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 19:27:17,968 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:27:22,851 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:27:59,791 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:28:00,661 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:28:00,666 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:28:02,474 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:28:02] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:28:02,746 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:28:02] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:28:07,814 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:28:07] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:28:08,126 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:28:08] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:28:11,395 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:28:11] "GET /graphql HTTP/1.1" 200 -
+2025-06-09 19:28:12,405 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:28:12] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:28:13,735 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:28:13] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:28:14,045 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:28:14] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:29:19,900 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:29:19] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:29:20,167 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:29:20] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:29:20,641 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:29:20] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:29:21,099 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:29:21] "[35m[1mPOST /graphql HTTP/1.1[0m" 500 -
+2025-06-09 19:31:36,006 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres) #2\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 19:31:36,006 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres) #2\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 19:31:36,006 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres) #2\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 19:31:36,009 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\Downloads\\iae\\uasiae(graphql progres) #2\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 19:31:36,149 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:31:37,097 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:31:37,101 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:32:16,806 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:16] "GET /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:17,836 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:17] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:18,097 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:18,106 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:18] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:19,153 - GraphQLGateway - INFO - Received GraphQL query: query TesLengkapSemuaLayanan {
+  allBookings {
+    id
+    bookingCode
+    customerName
+    paymentSt...
+2025-06-09 19:32:19,155 - GraphQLGateway - INFO - GraphQL: Fetching bookings list from http://localhost:5001/api/bookings...
+2025-06-09 19:32:20,437 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:20,445 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:20] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:21,197 - GraphQLGateway - INFO - GraphQL: Successfully fetched bookings list.
+2025-06-09 19:32:21,197 - GraphQLGateway - INFO - GraphQL: Fetching ticket details for booking 3 from http://localhost:5003/tickets/2...
+2025-06-09 19:32:22,767 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:22,775 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:22] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:25,095 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:25] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:25,405 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:25,415 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:25] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:27,734 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:27,744 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:27] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:28,255 - GraphQLGateway - ERROR - GraphQL: Error fetching ticket details for booking 3 from http://localhost:5003/tickets/2: HTTPConnectionPool(host='localhost', port=5003): Read timed out. (read timeout=5)
+2025-06-09 19:32:28,255 - GraphQLGateway - INFO - GraphQL: Fetching ticket details for booking 2 from http://localhost:5003/tickets/2...
+2025-06-09 19:32:30,073 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:30,081 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:30] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:32,399 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:32] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:32,710 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:32,719 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:32] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:35,037 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:35,045 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:35] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:35,299 - GraphQLGateway - ERROR - GraphQL: Error fetching ticket details for booking 2 from http://localhost:5003/tickets/2: HTTPConnectionPool(host='localhost', port=5003): Read timed out. (read timeout=5)
+2025-06-09 19:32:35,299 - GraphQLGateway - INFO - GraphQL: Fetching ticket details for booking 1 from http://localhost:5003/tickets/2...
+2025-06-09 19:32:37,367 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:37,376 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:37] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:39,698 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:39] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:40,003 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:40,011 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:40] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:42,328 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:42,336 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:42] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:42,358 - GraphQLGateway - ERROR - GraphQL: Error fetching ticket details for booking 1 from http://localhost:5003/tickets/2: HTTPConnectionPool(host='localhost', port=5003): Read timed out. (read timeout=5)
+2025-06-09 19:32:42,359 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:42] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:44,666 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:44,675 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:44] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:46,684 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:46] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:46,992 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:47,000 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:47] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:49,008 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:49,017 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:49] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:51,327 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:51,335 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:51] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:53,344 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:53] "OPTIONS /graphql HTTP/1.1" 200 -
+2025-06-09 19:32:53,656 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 19:32:53,665 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 19:32:53] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 19:33:09,224 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\requests\\api.py', reloading
+2025-06-09 19:33:09,423 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:33:10,382 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:33:10,388 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 19:34:32,789 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\email\\policy.py', reloading
+2025-06-09 19:34:32,810 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\email\\contentmanager.py', reloading
+2025-06-09 19:34:33,640 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 19:34:34,525 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 19:34:34,530 - werkzeug - INFO -  * Debugger PIN: 542-357-924
+2025-06-09 22:30:18,216 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-09 22:30:18,216 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-09 22:30:18,216 - werkzeug - INFO -  * Restarting with stat
+2025-06-09 22:30:18,816 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 22:30:18,832 - werkzeug - INFO -  * Debugger PIN: 107-122-629
+2025-06-09 22:30:20,646 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 22:30:20] "GET / HTTP/1.1" 200 -
+2025-06-09 22:30:20,975 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 22:30:20] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-09 22:30:26,838 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 22:30:26] "GET /graphql HTTP/1.1" 200 -
+2025-06-09 22:30:28,425 - GraphQLGateway - INFO - Received GraphQL query: query IntrospectionQuery {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      na...
+2025-06-09 22:30:28,492 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 22:30:28] "POST /graphql HTTP/1.1" 200 -
+2025-06-09 22:50:07,039 - werkzeug - INFO -  * Detected change in 'C:\\Users\\fauza\\Downloads\\uasiae(graphql progres) DOCKER\\uasiae(graphql progres) DOCKER\\uasiae(graphql progres)\\graphql_gateway\\app.py', reloading
+2025-06-09 22:50:07,128 - werkzeug - INFO -  * Restarting with stat
+2025-06-14 10:57:48,063 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-14 10:57:48,065 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-14 10:57:48,077 - werkzeug - INFO -  * Restarting with stat
+2025-06-14 10:57:48,548 - werkzeug - WARNING -  * Debugger is active!
+2025-06-14 10:57:48,552 - werkzeug - INFO -  * Debugger PIN: 466-451-383

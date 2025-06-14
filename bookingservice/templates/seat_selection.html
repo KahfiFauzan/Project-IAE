@@ -1,0 +1,397 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Pilih Kursi" }} - TicketMaster{% endblock title %}
+
+{% block page_header %}
+<header class="bg-blue-600 text-white shadow-lg">
+    <div class="container mx-auto px-4 py-12 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">
+            <i class="fas fa-couch mr-2"></i>Pilih Kursi Anda
+        </h1>
+        {% if ticket_data %}
+        <p class="text-lg md:text-xl opacity-90 mb-2">Untuk tiket: {{ ticket_data.route_origin or 'N/A' }} - {{ ticket_data.route_destination or 'N/A' }}</p>
+        <p class="text-sm"><span class="font-semibold">Jadwal:</span> {{ ticket_data.departure_time_formatted or 'N/A' }} | <span class="font-semibold">Durasi:</span> {{ ticket_data.route_duration or 'N/A' }} | <span class="font-semibold">Jarak:</span> {{ ticket_data.route_distance or 'N/A' }}</p>
+        <p class="text-sm"><span class="font-semibold">ID Tiket:</span> #{{ ticket_id }} | <span class="font-semibold">Kendaraan:</span> {{ vehicle_display or 'N/A' }} (ID: #{{ vehicle_id }}) {% if ticket_data.driver_name %}| <span class="font-semibold">Driver:</span> {{ ticket_data.driver_name }}{% endif %}</p>
+        {% else %}
+        <p class="text-lg md:text-xl opacity-90">Memuat detail tiket...</p>
+        {% endif %}
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_styles %}
+<style>
+    .seat { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 4px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+    .seat:hover:not(.booked):not(.disabled) { background-color: #bfdbfe; }
+    .seat.booked { background-color: #dc2626; color: white; cursor: not-allowed; }
+    .seat.disabled { background-color: #d1d5db; color: #6b7280; cursor: not-allowed; }
+    .seat.selected { background-color: #2563eb; color: white; }
+    .seat.gap { background: none; border: none; cursor: default; }
+</style>
+{% endblock page_styles %}
+
+{% block page_content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 p-6">
+        <div class="flex justify-center mb-6">
+            <div class="bg-gray-800 text-white px-6 py-2 rounded-md text-sm font-medium">DEPAN KENDARAAN</div>
+        </div>
+        <div class="flex justify-center mb-6 overflow-x-auto">
+            <div id="seat-map-render-area" class="border border-gray-200 p-4 rounded-lg"></div>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200">
+            <h5 class="text-lg font-bold text-gray-900 mb-3">Ringkasan Pemesanan</h5>
+            <div class="space-y-2 text-sm">
+                <p><span class="font-semibold text-gray-700">Nama Pelanggan:</span> <span id="display_customer_name">{{ customer_name }}</span></p>
+                <p><span class="font-semibold text-gray-700">Tiket:</span> #{{ ticket_id }}</p>
+                <p><span class="font-semibold text-gray-700">Rute:</span> {{ ticket_data.route_origin or 'Tidak tersedia' }} - {{ ticket_data.route_destination or 'Tidak tersedia' }}</p>
+                <p><span class="font-semibold text-gray-700">Tanggal:</span> {{ ticket_data.departure_time_formatted or 'Tidak tersedia' }}</p>
+                <p><span class="font-semibold text-gray-700">Kendaraan:</span> {{ vehicle_display or 'Tidak tersedia' }} (Kapasitas: {{ max_seats }})</p>
+                <p><span class="font-semibold text-gray-700">Kursi Dipilih (<span id="selected-seats-count">0</span>/<span id="num_seats_target_display">{{ num_seats_to_select }}</span>):</span> <span id="selected-seats-display">Belum ada kursi</span></p>
+                <p><span class="font-semibold text-gray-700">Total Harga:</span> Rp <span id="total-price-display">{{ '{:,}'.format(total_price).replace(',', '.') }}</span></p>
+            </div>
+        </div>
+        <form id="confirmBookingSeatForm">
+            <div id="selected-seats-hidden-inputs" class="hidden"></div>
+            <input type="hidden" id="customer_name_for_submit" name="customer_name">
+            <input type="hidden" id="num_seats_intended_submit" name="num_seats">
+            <div id="seat-selection-error" class="bg-red-100 text-red-800 p-3 rounded-lg text-sm hidden mb-4"></div>
+            <div class="flex justify-between">
+                <a href="{{ url_for('index') }}"
+                   class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-200">
+                    <i class="fas fa-arrow-left mr-2"></i>Kembali
+                </a>
+                <button type="submit" id="confirmBookingButton"
+                        class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                    <i class="fas fa-check mr-2"></i>Konfirmasi Booking
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="flex items-center justify-center space-x-2">
+    <i class="fas fa-ticket-alt"></i>
+    <span>© {{ current_year }} TicketMaster - Pilih Kursi</span>
+</div>
+{% endblock footer_text %}
+
+{% block page_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const seatMapRenderArea = document.getElementById('seat-map-render-area');
+    const selectedSeatsDisplay = document.getElementById('selected-seats-display');
+    const selectedSeatsCountDisplay = document.getElementById('selected-seats-count');
+    const totalPriceDisplay = document.getElementById('total-price-display');
+    const confirmBookingButton = document.getElementById('confirmBookingButton');
+    const selectedSeatsHiddenInputsDiv = document.getElementById('selected-seats-hidden-inputs');
+    const customerNameForSubmitInput = document.getElementById('customer_name_for_submit');
+    const numSeatsIntendedSubmitInput = document.getElementById('num_seats_intended_submit');
+    const numSeatsToSelectInfoSpan = document.getElementById('num_seats_to_select_for_info'); 
+    const numSeatsTargetDisplay = document.getElementById('num_seats_target_display');
+    const seatSelectionErrorDiv = document.getElementById('seat-selection-error');
+
+    const ticketId = parseInt("{{ ticket_id|tojson|safe }}", 10);
+    const vehicleId = parseInt("{{ vehicle_id|tojson|safe }}", 10); 
+    const pricePerSeat = parseFloat("{{ (ticket_data.price if ticket_data and ticket_data.price is defined else 0)|tojson|safe }}");
+    const customerNameFromController = decodeURIComponent("{{ customer_name|urlencode|safe }}"); 
+    
+    let numSeatsUserWants = parseInt("{{ num_seats_to_select|tojson|safe }}", 10);
+    if (isNaN(numSeatsUserWants) || numSeatsUserWants <= 0) numSeatsUserWants = 1;
+    
+    if(numSeatsToSelectInfoSpan) numSeatsToSelectInfoSpan.textContent = numSeatsUserWants;
+    if(numSeatsTargetDisplay) numSeatsTargetDisplay.textContent = numSeatsUserWants;
+    if(customerNameForSubmitInput && customerNameFromController) {
+        customerNameForSubmitInput.value = customerNameFromController;
+        if(document.getElementById('display_customer_name')) document.getElementById('display_customer_name').textContent = customerNameFromController;
+    }
+    if(numSeatsIntendedSubmitInput) numSeatsIntendedSubmitInput.value = numSeatsUserWants;
+
+    let seatLayoutData = null;
+    let alreadyBookedSeatsForThisTicket = [];
+    let currentlySelectedSeats = [];
+
+    async function initializeSeatMap() {
+        seatSelectionErrorDiv.textContent = '';
+        seatSelectionErrorDiv.classList.remove('show');
+        confirmBookingButton.disabled = true; 
+
+        if (isNaN(ticketId) || isNaN(vehicleId)) {
+            seatMapRenderArea.innerHTML = '<p class="text-red-600 text-center p-5">Error: ID Tiket atau ID Kendaraan tidak valid.</p>';
+            return;
+        }
+        try {
+            const layoutResp = await fetch(`/api/vehicles/${vehicleId}/seat_layout`);
+            if (!layoutResp.ok) {
+                const errText = await layoutResp.text();
+                throw new Error(`Gagal mengambil denah kursi (Status: ${layoutResp.status}). ${errText}`);
+            }
+            seatLayoutData = await layoutResp.json();
+
+            const bookedForTicketResp = await fetch(`/api/bookings/ticket/${ticketId}/booked_seats`);
+            if (!bookedForTicketResp.ok) {
+                 const errText = await bookedForTicketResp.text();
+                throw new Error(`Gagal mengambil kursi terpesan (Status: ${bookedForTicketResp.status}). ${errText}`);
+            }
+            alreadyBookedSeatsForThisTicket = await bookedForTicketResp.json();
+            
+            renderSeatMap();
+        } catch (error) {
+            console.error("Error initializing seat map:", error);
+            seatMapRenderArea.innerHTML = `<div class="bg-red-100 text-red-800 p-4 rounded-lg text-center">Error memuat denah kursi: ${error.message}<br>Mohon coba kembali atau hubungi administrator.</div>`;
+        }
+    }
+
+    function renderSeatMap() {
+        if (!seatLayoutData || typeof seatLayoutData !== 'object' || !seatLayoutData.rows || !Array.isArray(seatLayoutData.cols_per_row)) {
+            let msg = '<p class="text-center p-5 text-gray-600">Denah kursi tidak valid atau tidak tersedia untuk kendaraan ini.';
+            if(seatLayoutData && seatLayoutData.message) { 
+                msg += `<br><span class="text-blue-600">${seatLayoutData.message}</span>`;
+            }
+            msg += '</p>';
+            seatMapRenderArea.innerHTML = msg;
+            return;
+        }
+        seatMapRenderArea.innerHTML = ''; 
+
+        for (let r = 0; r < seatLayoutData.rows; r++) {
+            const seatRowDiv = document.createElement('div');
+            seatRowDiv.className = 'seat-row';
+            const colsInThisRow = (seatLayoutData.cols_per_row && seatLayoutData.cols_per_row[r]) ? seatLayoutData.cols_per_row[r] : 0;
+            
+            for (let c = 1; c <= colsInThisRow; c++) {
+                const seatId = String.fromCharCode(65 + r) + c; 
+                let isSeatDisabledByLayout = seatLayoutData.disabled_seats && seatLayoutData.disabled_seats.includes(seatId);
+                let isSeatBooked = alreadyBookedSeatsForThisTicket.includes(seatId);
+                
+                const seat_div = document.createElement('div');
+                seatDiv.className = 'seat'; seatDiv.dataset.seatId = seatId; seatDiv.textContent = seatId;
+                
+                if (isSeatDisabledByLayout) seatDiv.classList.add('disabled');
+                else if (isSeatBooked) seatDiv.classList.add('booked');
+                else {
+                    if (currentlySelectedSeats.includes(seatId)) seatDiv.classList.add('selected');
+                    seatDiv.addEventListener('click', handleSeatClick);
+                }
+                seatRowDiv.appendChild(seatDiv);
+
+                if (seatLayoutData.gaps_after_col && seatLayoutData.gaps_after_col.includes(c)) && c < colsInThisRow) {
+                    const gapDiv = document.createElement('div');
+                    gapDiv.className = 'seat gap'; seatRowDiv.appendChild(gapDiv);
+                }
+            }
+            seatMapRenderArea.appendChild(seatRowDiv);
+        }
+        updateSelectionDisplay();
+    }
+
+    function handleSeatClick(event) { 
+        const seatDiv = event.currentTarget; const seatId = seatDiv.dataset.seatId;
+        seatSelectionErrorDiv.textContent = ''; 
+        seatSelectionErrorDiv.classList.remove('show');
+        
+        if (seatDiv.classList.contains('booked') || seatDiv.classList.contains('disabled')) return;
+
+        
+        const index = currentlySelectedSeats.indexOf(seatId);
+        if (index !== -1) {
+            currentlySelectedSeats.splice(index, 1); seatDiv.classList.remove('selected'); 
+        } else {
+            if (currentlySelectedSeats.length < numSeatsUserWants) { 
+                currentlySelectedSeats.push(seatId); seatDiv.classList.add('selected'); 
+            } else {
+                seatSelectionErrorDiv.textContent = `Anda hanya dapat memilih ${numSeatsUserWants} kursi. Batalkan pilihan kursi lain jika ingin mengganti.`;
+                seatSelectionErrorDiv.classList.add('show');
+                setTimeout(() => { seatSelectionErrorDiv.textContent = ''; seatSelectionErrorDiv.classList.remove('show');}, 3500);
+            }
+        }
+        updateSelectionDisplay();
+    }
+
+    function updateSelectionDisplay() { 
+        selectedSeatsDisplay.textContent = currentlySelectedSeats.length > 0 ? currentlySelectedSeats.sort().join(', ') : '- Belum ada -';
+        selectedSeatsCountDisplay.textContent = currentlySelectedSeats.length;
+        totalPriceDisplay.textContent = (currentlySelectedSeats.length * pricePerSeat).toLocaleString('id-ID');
+        
+        selectedSeatsHiddenInputsDiv.innerHTML = ''; 
+        currentlySelectedSeats.forEach(seatId => {
+            const input = document.createElement('input'); input.type = 'hidden';
+            input.name = 'selected_seat_ids[]'; input.value = seatId;
+            selectedSeatsHiddenInputsDiv.appendChild(input);
+        });
+        confirmBookingButton.disabled = currentlySelectedSeats.length !== numSeatsUserWants;
+    }
+    
+    const formElement = document.getElementById('confirmBookingSeatForm');
+    if (formElement) { 
+        formElement.addEventListener('submit', async function(event){
+            event.preventDefault();
+            
+            seatSelectionErrorDiv.textContent = ''; 
+            seatSelectionErrorDiv.classList.remove('show');
+            
+            if(customerNameForSubmitInput.value.trim() === '') {
+                seatSelectionErrorDiv.textContent = 'Nama Pelanggan tidak terbaca. Mohon ulangi dari halaman booking.';
+                seatSelectionErrorDiv.classList.add('show'); 
+                return;
+            }
+            
+            if(currentlySelectedSeats.length !== numSeatsUserWants) {
+                seatSelectionErrorDiv.textContent = `Anda harus memilih tepat ${numSeatsUserWants} kursi. Saat ini dipilih: ${currentlySelectedSeats.length}.`;
+                seatSelectionErrorDiv.classList.add('show'); 
+                return;
+            }
+            
+            try {
+                confirmBookingButton.disabled = true;
+                confirmBookingButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Memproses...';
+
+                const bookingData = {
+                    ticket_id: ticketId,
+                    customer_name: customerNameForSubmitInput.value.trim(),
+                    num_seats: numSeatsUserWants,
+                    booked_seat_ids: currentlySelectedSeats,
+                    total_price: pricePerSeat * numSeatsUserWants
+                };
+
+                const response = await fetch('/book', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(bookingData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.error || 'Gagal membuat booking');
+                }
+
+                window.location.href = '/booking/success';
+
+            } catch (error) {
+                console.error('Error booking:', error);
+                seatSelectionErrorDiv.textContent = error.message || 'Terjadi kesalahan saat membuat booking. Silakan coba lagi.';
+                seatSelectionErrorDiv.classList.add('show');
+                
+                confirmBookingButton.disabled = false;
+                confirmBookingButton.innerHTML = '<i class="fas fa-check me-2"></i>Konfirmasi Booking';
+            }
+        });
+    }
+
+    if (!isNaN(ticketId) && !isNaN(vehicleId)) { 
+        initializeSeatMap(); 
+    } else {
+        seatMapRenderArea.innerHTML = '<p class="text-red-600 text-center p-5">Error: Informasi tiket atau ID kendaraan tidak valid untuk memuat denah.</p>'; 
+    }
+});
+</script>
+{% endblock %}
+```
+
+**Changes in `seat_selection.html`:**
+- Replaced Bootstrap and inline styles with Tailwind classes (`bg-blue-600`, `bg-white rounded-xl`).
+- Centered content with `max-w-4xl mx-auto` and improved seat map styling with Tailwind utilities.
+- Retained inline CSS for seat-specific styles in `page_styles` to maintain compatibility with JavaScript.
+- Enhanced responsiveness with `overflow-x-auto` for seat maps on smaller screens.
+- Kept all JavaScript logic and Jinja2 variables intact.
+
+### Updated `select_seats.html`
+```xml
+<xaiArtifact artifact_id="88e1f97c-f122-4a33-8fe3-68a9527d8f56" artifact_version_id="17305585-80e7-42b3-b4f7-f7ef3ebc7a0b" title="select_seats.html" contentType="text/html">
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Pilih Kursi" }} - TicketMaster{% endblock title %}
+
+{% block page_header %}
+<header class="bg-blue-600 text-white shadow-lg">
+    <div class="container mx-auto px-4 py-12 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">
+            <i class="fas fa-couch mr-2"></i>Pilih Kursi Anda
+        </h1>
+        {% if ticket_data %}
+        <p class="text-lg md:text-xl opacity-90 mb-2">Untuk tiket: {{ ticket_data.route_origin or 'N/A' }} - {{ ticket_data.route_destination or 'N/A' }}</p>
+        <p class="text-sm"><span class="font-semibold">Jadwal:</span> {{ ticket_data.departure_time_formatted or 'N/A' }} | <span class="font-semibold">Durasi:</span> {{ ticket_data.route_duration or 'N/A' }} | <span class="font-semibold">Jarak:</span> {{ ticket_data.route_distance or 'N/A' }}</p>
+        <p class="text-sm"><span class="font-semibold">ID Tiket:</span> #{{ ticket_id }} | <span class="font-semibold">Kendaraan:</span> {{ vehicle_display or 'N/A' }} (Kapasitas: {{ max_seats }}) {% if ticket_data.driver_name %}| <span class="font-semibold">Driver:</span> {{ ticket_data.driver_name }}{% endif %}</p>
+        {% else %}
+        <p class="text-lg md:text-xl opacity-90">Memuat detail tiket...</p>
+        {% endif %}
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_styles %}
+<style>
+    .seat { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 4px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+    .seat:hover:not(.booked):not(.disabled) { background-color: #bfdbfe; }
+    .seat.booked { background-color: #dc2626; color: white; cursor: not-allowed; }
+    .seat.disabled { background-color: #d1d5db; color: #6b7280; cursor: not-allowed; }
+    .seat.selected { background-color: #2563eb; color: white; }
+    .seat.gap { background: none; border: none; cursor: default; }
+</style>
+{% endblock page_styles %}
+
+{% block page_content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 p-6">
+        <div class="flex justify-center mb-6">
+            <div class="bg-gray-800 text-white px-4 py-2 rounded-md text-sm font-medium">DEPAN KENDARAAN</div>
+        </div>
+            <div class="flex justify-center mb-auto overflow-x-auto">
+                <div id="seat-map-render-area" class="border border-gray-200 p-4 rounded-lg">
+                    <!-- Seat map will be generated by JavaScript -->
+                </div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200">
+                <h5 class="text-lg font-bold text-gray-900 mb-3">Ringkasan Informasi</h5>
+                <div class="space-y-2 text-sm">
+                    <p><span class="font-semibold text-gray-700">Nama Pelanggan:</span> <span id="display_customer_name_span">{{ customer_name }}</span></p>
+                    <p><span class="font-semibold text-gray-700">Tiket:</span> #{{ ticket_id }}</p>
+                    <p><span class="font-semibold text-gray-700">Rute:</span> {{ ticket_data.route_origin or 'Tidak tersedia' }} - {{ ticket_data.route_destination or 'Tidak tersedia' }}</p>
+                    <p><span class="font-semibold text-gray-700">Tanggal:</span> {{ ticket_data.departure_time_formatted or 'Tidak tersedia' }}</p>
+                    <p><span class="font-semibold text-gray-700">Kendaraan:</span> {{ vehicle_display or 'Tidak tersedia' }} (Kapasitas: {{ max_seats }})</p>
+                    <p><span class="font-semibold text-gray-700">Kursi Dipilih (<span id="selected-seats-count">0</span>/<span id="num_seats_to_select_for_info">{{ num_seats_to_select }}</span>):</span> <span id="selected-seats-display">Belum ada</span></p>
+                    <p><span class="font-semibold text-gray-700">Total:</span> Rp <span id="total-price-display">{{ '{:,}'.format(total_price).replace(',', '.') }}</span></p>
+                </div>
+                </div>
+                <form id="confirmBookingForm" method="POST">
+                    <div id="selected-seats-hidden-inputs" class="hidden"></div>
+                    <input type="hidden" id="customer_name_for_submit" name="customer_name">
+                    <input type="hidden" id="num_seats_intended_submit" name="num_seats">
+                    <div id="seat-selection-error" class="bg-red-100 text-red-800 p-3 rounded-lg text-sm hidden mb-4"></div>
+                    <div class="booking-spinner" id="hidden">
+                        <div class="text-center items-center justify-center">
+                            <p>Membuat booking dan memproses pembayaran...</p>
+                        </div>
+                    </div>
+                    <div id="payment-error" class="bg-red-500 text-white p-4 hidden mb-rounded">
+                        <p>Terjadi kesalahan saat membuat pembayaran</p>
+                        </div>
+                    <div class="flex justify-between">
+                        <a href="{{ url_for('index') }}"
+                           class="inline-flex items-center px-align py-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-200">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Kembali
+                        </a>
+                        <button type="submit" id="confirmBookingButton"
+                                class="inline-flex items-center px-align justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                            <i class="fas fa-check mr-2"></i>
+                            Konfirmasi Booking
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="flex items-center justify-center space-x-2">
+    <i class="fas fa-ticket-alt"></i>
+    <span>© {{ current_year }} TicketMaster - Pilih Kursi</span>
+</div>
+{% endblock footer_text %}

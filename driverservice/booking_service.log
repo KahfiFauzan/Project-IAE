@@ -1,0 +1,41 @@
+2025-06-09 00:13:56,885 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2025-06-09 00:13:56,885 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-09 00:13:56,893 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:13:57,754 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 00:13:57,757 - werkzeug - INFO -  * Debugger PIN: 330-073-801
+2025-06-09 00:14:00,342 - werkzeug - INFO -  * Detected change in 'C:\\Users\\vitoa\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\app.py', reloading
+2025-06-09 00:14:00,345 - werkzeug - INFO -  * Detected change in 'C:\\Users\\vitoa\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\flask\\templating.py', reloading
+2025-06-09 00:14:00,350 - werkzeug - INFO -  * Detected change in 'C:\\Users\\vitoa\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jinja2\\loaders.py', reloading
+2025-06-09 00:14:00,356 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 00:14:00] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-06-09 00:14:00,467 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 00:14:00] "GET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-06-09 00:14:00,469 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 00:14:00] "GET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-06-09 00:14:00,517 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 00:14:00] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=yMqMzqFh7dVSFnDT87m0 HTTP/1.1" 200 -
+2025-06-09 00:14:00,764 - werkzeug - INFO - 127.0.0.1 - - [09/Jun/2025 00:14:00] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-06-09 00:14:01,095 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:14:02,519 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 00:14:02,522 - werkzeug - INFO -  * Debugger PIN: 330-073-801
+2025-06-09 00:14:46,911 - werkzeug - INFO -  * Detected change in 'D:\\Telkom University\\Semester 6\\INTEGRASI APLIKASI ENTERPRISE (HLZ)\\tugas besar\\utstubes_iae\\driverservice\\driver_service.py', reloading
+2025-06-09 00:14:46,913 - werkzeug - INFO -  * Detected change in 'D:\\Telkom University\\Semester 6\\INTEGRASI APLIKASI ENTERPRISE (HLZ)\\tugas besar\\utstubes_iae\\driverservice\\driver_service.py', reloading
+2025-06-09 00:14:47,791 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:14:48,652 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 00:14:48,654 - werkzeug - INFO -  * Debugger PIN: 330-073-801
+2025-06-09 00:16:25,094 - werkzeug - INFO -  * Detected change in 'D:\\Telkom University\\Semester 6\\INTEGRASI APLIKASI ENTERPRISE (HLZ)\\tugas besar\\utstubes_iae\\driverservice\\driver_service.py', reloading
+2025-06-09 00:16:25,095 - werkzeug - INFO -  * Detected change in 'D:\\Telkom University\\Semester 6\\INTEGRASI APLIKASI ENTERPRISE (HLZ)\\tugas besar\\utstubes_iae\\driverservice\\driver_service.py', reloading
+2025-06-09 00:16:25,095 - werkzeug - INFO -  * Detected change in 'D:\\Telkom University\\Semester 6\\INTEGRASI APLIKASI ENTERPRISE (HLZ)\\tugas besar\\utstubes_iae\\driverservice\\driver_service.py', reloading
+2025-06-09 00:16:25,095 - werkzeug - INFO -  * Detected change in 'D:\\Telkom University\\Semester 6\\INTEGRASI APLIKASI ENTERPRISE (HLZ)\\tugas besar\\utstubes_iae\\driverservice\\driver_service.py', reloading
+2025-06-09 00:16:25,954 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:16:27,816 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:16:28,626 - werkzeug - WARNING -  * Debugger is active!
+2025-06-09 00:16:28,628 - werkzeug - INFO -  * Debugger PIN: 330-073-801
+2025-06-09 00:16:32,381 - werkzeug - INFO -  * Detected change in 'D:\\Telkom University\\Semester 6\\INTEGRASI APLIKASI ENTERPRISE (HLZ)\\tugas besar\\utstubes_iae\\driverservice\\driver_service.py', reloading
+2025-06-09 00:16:32,382 - werkzeug - INFO -  * Detected change in 'D:\\Telkom University\\Semester 6\\INTEGRASI APLIKASI ENTERPRISE (HLZ)\\tugas besar\\utstubes_iae\\driverservice\\driver_service.py', reloading
+2025-06-09 00:16:32,722 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:17:59,602 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:18:04,498 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:19:36,697 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:24:17,895 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:45:45,133 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:51:03,683 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:51:20,114 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-06-09 00:54:34,451 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)

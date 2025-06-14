@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Manajemen Kendaraan" }}{% endblock title %}
+
+{% block page_header %}
+<header class="bg-blue-600 text-white shadow-lg relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute -top-4 -right-4 w-24 h-24 border-2 border-white rounded-full"></div>
+        <div class="absolute top-12 right-12 w-16 h-16 border border-white rounded-full"></div>
+        <div class="absolute -bottom-8 -left-8 w-32 h-32 border-2 border-white rounded-full"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 py-12 text-center relative z-10">
+        <div class="mb-4">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-blue-100 bg-opacity-20 rounded-full mb-4">
+                <i class="fas fa-bus text-3xl text-white"></i>
+            </div>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-3 tracking-tight">Manajemen Kendaraan</h1>
+        <p class="text-lg md:text-xl opacity-90 max-w-2xl mx-auto">Kelola data armada kendaraan Anda dengan mudah dan efisien</p>
+        
+        <div class="flex justify-center items-center mt-8 space-x-8">
+            <div class="text-center">
+                <div class="text-2xl font-bold">{{ vehicles|length }}</div>
+                <div class="text-sm opacity-80">Total Kendaraan</div>
+            </div>
+            <div class="w-px h-12 bg-white opacity-30"></div>
+            <div class="text-center">
+                <div class="text-2xl font-bold">{{ vehicles|map(attribute='capacity')|sum }}</div>
+                <div class="text-sm opacity-80">Total Kapasitas</div>
+            </div>
+        </div>
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Vehicle List -->
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+            <div class="bg-blue-600 text-white p-6 rounded-t-xl">
+                <h2 class="text-xl md:text-2xl font-bold flex items-center">
+                    <i class="fas fa-list mr-3"></i>
+                    Daftar Kendaraan
+                </h2>
+            </div>
+            
+            <div class="p-6">
+                {% if vehicles %}
+                <div class="overflow-x-auto">
+                    <table class="w-full table-auto">
+                        <thead>
+                            <tr class="border-b-2 border-gray-200">
+                                <th class="text-left py-4 px-4 text-sm font-semibold text-gray-600 uppercase">ID</th>
+                                <th class="text-left py-4 px-4 text-sm font-semibold text-gray-600 uppercase">Jenis</th>
+                                <th class="text-left py-4 px-4 text-sm font-semibold text-gray-600 uppercase">Plat Nomor</th>
+                                <th class="text-center py-4 px-4 text-sm font-semibold text-gray-600 uppercase">Kapasitas</th>
+                                <th class="text-right py-4 px-4 text-sm font-semibold text-gray-600 uppercase">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            {% for vehicle in vehicles %}
+                            <tr class="hover:bg-blue-50 transition-colors duration-200">
+                                <td class="py-4 px-4">
+                                    <span class="text-blue-600 font-medium">#{{ vehicle.id }}</span>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                                            <i class="fas fa-bus text-white text-sm"></i>
+                                        </div>
+                                        <div class="font-semibold text-gray-900">{{ vehicle.type }}</div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 border border-blue-200">
+                                        {{ vehicle.plate }}
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 text-center">
+                                    <div class="inline-flex items-center">
+                                        <span class="font-semibold text-gray-900">{{ vehicle.capacity }}</span>
+                                        <span class="text-gray-500 text-sm ml-1">kursi</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <div class="flex justify-end space-x-2">
+                                        <a href="{{ url_for('edit_vehicle', vehicle_id=vehicle.id) }}" 
+                                           class="inline-flex items-center px-3 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors duration-200 text-sm font-medium">
+                                            <i class="fas fa-edit mr-1"></i>
+                                            Edit
+                                        </a>
+                                        <form action="{{ url_for('delete_vehicle', vehicle_id=vehicle.id) }}" method="POST" class="inline" 
+                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus kendaraan {{ vehicle.type }} ({{ vehicle.plate }})?');">
+                                            <input type="hidden" name="vehicle_id" value="{{ vehicle.id }}">
+                                            <button type="submit" 
+                                                    class="inline-flex items-center px-3 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors duration-200 text-sm font-medium">
+                                                <i class="fas fa-trash-alt mr-1"></i>
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-12">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bus text-3xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Belum ada data kendaraan</h3>
+                    <p class="text-gray-500">Mulai dengan menambahkan kendaraan pertama Anda</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Vehicle Form -->
+    <div class="lg:col-span-1">
+        <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 sticky top-8">
+            <div class="bg-blue-600 text-white p-6 rounded-t-xl">
+                <h2 class="text-xl md:text-2xl font-bold flex items-center">
+                    <i class="fas fa-plus-circle mr-3"></i>
+                    Tambah Kendaraan
+                </h2>
+            </div>
+            
+            <div class="p-6">
+                <form action="{{ url_for('add_vehicle') }}" method="POST" class="space-y-6">
+                    <div>
+                        <label for="type" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Jenis Kendaraan
+                        </label>
+                        <input type="text" 
+                               id="type" 
+                               name="type" 
+                               required 
+                               placeholder="Mis: Minibus, Elf, Bus"
+                               class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200">
+                    </div>
+                    
+                    <div>
+                        <label for="plate" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Plat Nomor
+                        </label>
+                        <input type="text" 
+                               id="plate" 
+                               name="plate" 
+                               required 
+                               placeholder="Mis: B 1234 XYZ"
+                               style="text-transform: uppercase;"
+                               class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200">
+                    </div>
+                    
+                    <div>
+                        <label for="capacity" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Kapasitas (kursi)
+                        </label>
+                        <input type="number" 
+                               id="capacity" 
+                               name="capacity" 
+                               required 
+                               min="1" 
+                               placeholder="Mis: 12"
+                               class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200">
+                    </div>
+                    
+                    <div>
+                        <label for="seat_layout_definition" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Denah Kursi (JSON, Opsional)
+                        </label>
+                        <textarea id="seat_layout_definition" 
+                                  name="seat_layout_definition" 
+                                  rows="6" 
+                                  placeholder='{"rows": 3, "cols_per_row": [4,4,4], "gaps_after_col": [2], "disabled_seats": ["B2"], "total_seats_generated":12}'
+                                  class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white font-mono text-sm transition-all duration-200"></textarea>
+                        <p class="text-xs text-gray-500 mt-2">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Pastikan <code class="bg-gray-100 px-1 rounded">total_seats_generated</code> sesuai kapasitas
+                        </p>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg flex items-center justify-center">
+                        <i class="fas fa-save mr-2"></i>
+                        Tambah Kendaraan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+    {% set vehicle_types = vehicles|groupby('type') %}
+    {% for type, group in vehicle_types %}
+    <div class="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">{{ type }}</p>
+                <p class="text-2xl font-bold text-gray-900">{{ group|list|length }}</p>
+            </div>
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-bus text-blue-600"></i>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="flex items-center justify-center space-x-2">
+    <i class="fas fa-bus"></i>
+    <span>&copy; {{ current_year }} VehicleService - Manajemen Armada Modern</span>
+</div>
+{% endblock footer_text %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Auto-hide alerts after 5 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.alert-success, .alert-danger, .alert-warning').forEach(alert => {
+                alert.classList.add('opacity-0', 'translate-x-full');
+                setTimeout(() => alert.remove(), 500);
+            });
+        }, 5000);
+    });
+</script>
+{% endblock page_scripts %}

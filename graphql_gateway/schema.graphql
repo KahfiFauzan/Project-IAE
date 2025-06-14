@@ -1,0 +1,85 @@
+# Definisi query utama yang dapat diakses oleh klien.
+type Query {
+  # Root queries for all entities
+  allBookings: [Booking!]!
+  booking(id: ID!): Booking
+
+  allTickets: [Ticket!]!
+  ticket(id: ID!): Ticket
+
+  allVehicles: [Vehicle!]!
+  vehicle(id: ID!): Vehicle
+
+  allDrivers: [Driver!]!
+  driver(id: ID!): Driver
+
+  allRoutes: [Route!]!
+  route(id: ID!): Route
+}
+
+# --- Tipe data untuk model-model mikroservis ---
+
+type Booking {
+  id: ID!
+  customerName: String!
+  ticketId: Int! # Raw ticket ID from BookingService
+  ticket: Ticket # Nested Ticket details resolved via resolver
+  bookedSeatIds: [String!]!
+  numSeats: Int!
+  totalPrice: Float!
+  paymentStatus: String! # 'unpaid', 'paid', 'cancelled'
+  paymentCode: String!
+  bookingCode: String!
+  createdAt: String! # ISO formatted string (e.g., "2025-01-15T10:30:00.123456")
+  createdAtFormatted: String # Formatted date/time string for display
+}
+
+type Ticket {
+  id: ID!
+  routeId: Int! # Raw route ID
+  route: Route # Nested Route details resolved via resolver
+  vehicleId: Int! # Raw vehicle ID
+  vehicle: Vehicle # Nested Vehicle details resolved via resolver
+  driverId: Int # Raw driver ID (can be null)
+  driver: Driver # Nested Driver details resolved via resolver
+  price: Float!
+  departureTime: String! # ISO formatted string
+  departureTimeFormatted: String # Formatted date/time string for display
+
+  # Additional fields fetched from Ticket Service REST API directly (flattened)
+  # These are included in the TicketService's API response directly, not nested objects.
+  vehicleCapacity: Int
+  routeOrigin: String
+  routeDestination: String
+  routeDuration: String
+  routeDistance: String
+  availableSeats: Int
+  bookedSeatsInfoError: Boolean # Indicator if there was an error fetching booked seat info
+}
+
+type Vehicle {
+  id: ID!
+  type: String!
+  plate: String!
+  capacity: Int!
+  seatLayoutDefinition: JSON # Custom JSON scalar for flexible layout data
+}
+
+type Driver {
+  id: ID!
+  name: String!
+  age: Int!
+  active: Boolean!
+}
+
+type Route {
+  id: ID!
+  origin: String!
+  destination: String!
+  duration: String!
+  distance: String!
+}
+
+# --- Custom Scalar ---
+# Custom scalar for JSON type. Ariadne handles this automatically if imported.
+scalar JSON

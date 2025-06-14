@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Edit Tiket" }}{% endblock title %}
+
+{% block page_header %}
+<header class="bg-blue-600 text-white shadow-lg">
+    <div class="container mx-auto px-4 py-12 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">
+            <i class="fas fa-edit mr-2"></i>Edit Tiket Perjalanan
+        </h1>
+        <p class="text-lg md:text-xl opacity-90">Perbarui detail untuk Tiket #{{ ticket.id }}</p>
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_content %}
+<div class="max-w-2xl mx-auto">
+    <a href="{{ url_for('show_tickets_page') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-6 transition-colors duration-200">
+        <i class="fas fa-arrow-left mr-2"></i> Kembali ke Daftar Tiket
+    </a>
+
+    {% if service_error %}
+    <div class="bg-yellow-100 border-l-4 border-yellow-600 text-yellow-800 p-4 mb-4 rounded-lg flex items-center transition-opacity duration-500" role="alert">
+        <i class="fas fa-exclamation-triangle mr-3"></i>
+        <span>Gagal memuat data pendukung (Rute/Kendaraan/Driver). Beberapa pilihan mungkin tidak tersedia.</span>
+        <button type="button" class="ml-auto text-yellow-800 hover:text-yellow-900" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    {% endif %}
+
+    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+        <div class="bg-blue-600 text-white p-6 rounded-t-xl">
+            <h2 class="text-xl md:text-2xl font-bold">Edit Tiket #{{ ticket.id }}</h2>
+        </div>
+        <div class="p-6">
+            <form action="{{ url_for('edit_ticket', ticket_id=ticket.id) }}" method="POST" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="route_id" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Pilih Rute <span class="text-red-600">*</span>
+                        </label>
+                        <select name="route_id" id="route_id" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200" required>
+                            <option value="">-- Pilih Rute --</option>
+                            {% for r_opt in routes_for_dropdown %}
+                            <option value="{{ r_opt.id }}" {% if r_opt.id == ticket.route_id %}selected{% endif %}>
+                                {{ r_opt.origin }} - {{ r_opt.destination }} ({{ r_opt.duration }} - {{ r_opt.distance }})
+                            </option>
+                            {% else %}
+                            <option value="" disabled>Tidak ada rute tersedia</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="vehicle_id" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Pilih Kendaraan <span class="text-red-600">*</span>
+                        </label>
+                        <select name="vehicle_id" id="vehicle_id" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200" required>
+                            <option value="">-- Pilih Kendaraan --</option>
+                            {% for v_opt in vehicles_for_dropdown %}
+                            <option value="{{ v_opt.id }}" {% if v_opt.id == ticket.vehicle_id %}selected{% endif %}>
+                                {{ v_opt.type }} ({{ v_opt.plate }}) - Kapasitas: {{ v_opt.capacity }}
+                            </option>
+                            {% else %}
+                            <option value="" disabled>Tidak ada kendaraan tersedia</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="driver_id" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Driver (Opsional)
+                    </label>
+                    <select name="driver_id" id="driver_id" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200">
+                        <option value="">-- Tidak Ada Driver --</option>
+                        {% for driver_opt in active_drivers_for_dropdown %}
+                        <option value="{{ driver_opt.id }}" {% if driver_opt.id == ticket.driver_id %}selected{% endif %}>
+                            {{ driver_opt.name }}
+                        </option>
+                        {% else %}
+                        <option value="" disabled>Tidak ada driver aktif tersedia</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="departure_date" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Tanggal Keberangkatan <span class="text-red-600">*</span>
+                        </label>
+                        <input type="date" 
+                               class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200" 
+                               id="departure_date" 
+                               name="departure_date" 
+                               value="{{ ticket.departure_date_form }}" 
+                               required>
+                    </div>
+                    <div>
+                        <label for="departure_hour_minute" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Jam Keberangkatan <span class="text-red-600">*</span>
+                        </label>
+                        <input type="time" 
+                               class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200" 
+                               id="departure_hour_minute" 
+                               name="departure_hour_minute" 
+                               value="{{ ticket.departure_time_form }}" 
+                               required>
+                    </div>
+                </div>
+                <div>
+                    <label for="price" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Harga (Rp) <span class="text-red-600">*</span>
+                    </label>
+                    <input type="number" 
+                           class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200" 
+                           id="price" 
+                           name="price" 
+                           min="0" 
+                           value="{{ ticket.price }}" 
+                           required 
+                           placeholder="Contoh: 150000">
+                </div>
+                <div class="flex justify-between mt-6">
+                    <a href="{{ url_for('show_tickets_page') }}" 
+                       class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-200">
+                        <i class="fas fa-times mr-2"></i>Batal
+                    </a>
+                    <button type="submit" 
+                            class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200">
+                        <i class="fas fa-save mr-2"></i>Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="flex items-center justify-center space-x-2">
+    <i class="fas fa-ticket-alt"></i>
+    <span>© {{ current_year }} TicketService - Manajemen Tiket Perjalanan Anda</span>
+</div>
+{% endblock footer_text %}

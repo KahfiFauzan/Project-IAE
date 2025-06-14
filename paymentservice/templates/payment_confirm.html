@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Konfirmasi Pembayaran" }} - PaymentGate{% endblock title %}
+
+{% block page_header %}
+<header class="bg-blue-800 text-white shadow-lg py-6">
+    <div class="container mx-auto text-center">
+        <h1 class="text-3xl md:text-4xl font-bold flex items-center justify-center">
+            <i class="fas fa-shield-alt mr-2"></i>PaymentGate
+        </h1>
+        <p class="text-lg md:text-xl opacity-90 mt-2">Konfirmasi Pembayaran Anda</p>
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_content %}
+<div class="container mx-auto px-4 py-6">
+    <a href="{{ url_for('index') }}" class="text-blue-600 hover:underline flex items-center mb-6">
+        <i class="fas fa-arrow-left mr-2"></i>Kembali ke Riwayat Pembayaran
+    </a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="mb-4 p-4 rounded-lg text-white {{ 'bg-red-500' if category == 'danger' else 'bg-yellow-500' if category == 'warning' else 'bg-green-500' if category == 'success' else 'bg-blue-500' if category == 'info' else 'bg-gray-500' }} flex items-center justify-between">
+                    <span>{{ message }}</span>
+                    <button type="button" class="text-white hover:text-gray-200" onclick="this.parentElement.style.display='none'">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if error %}
+    <div class="mb-4 p-4 rounded-lg bg-red-100 border-l-4 border-red-500 text-red-700 flex items-center justify-between">
+        <span><i class="fas fa-exclamation-triangle mr-2"></i>{{ error }}</span>
+        <button type="button" class="text-red-700 hover:text-red-900" onclick="this.parentElement.style.display='none'">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-file-invoice-dollar mr-2"></i>Detail Pemesanan
+            </h3>
+            {% if booking_data %}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <p class="text-sm text-gray-600"><span class="font-medium">ID Pemesanan:</span> #{{ booking_data.id }}</p>
+                    <p class="text-sm text-gray-600"><span class="font-medium">Nama Pelanggan:</span> {{ booking_data.customer_name }}</p>
+                    <p class="text-sm text-gray-600"><span class="font-medium">ID Tiket:</span> #{{ booking_data.ticket_id }}</p>
+                    <p class="text-sm text-gray-600"><span class="font-medium">Jumlah Kursi:</span> {{ booking_data.num_seats }} kursi</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-blue-600 mt-2">Rp {{ '{:,}'.format(booking_data.total_price)|replace(',', '.') }}</p>
+                </div>
+            </div>
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mt-4 rounded">
+                <h5 class="text-yellow-700 font-semibold mb-2 flex items-center">
+                    <i class="fas fa-info-circle mr-2"></i>Petunjuk Pembayaran
+                </h5>
+                <p class="text-sm text-yellow-600 mb-2">Untuk menyelesaikan pembayaran, silakan periksa kode pembayaran yang Anda terima saat booking, lalu masukkan kode tersebut di bawah ini.</p>
+                <div class="text-center">
+                    <p class="text-xs text-gray-500 mb-1">Kode Pembayaran Booking Anda:</p>
+                    <div class="inline-block bg-gray-100 p-3 rounded-lg border border-blue-300 text-blue-800 font-mono text-lg font-semibold">{{ payment_code_to_display }}</div>
+                </div>
+            </div>
+            <form action="{{ url_for('pay', booking_id=booking_data.id) }}" method="POST" class="mt-6">
+                <div class="mb-4">
+                    <label for="payment_code_input" class="block text-sm font-medium text-gray-700">Masukkan Kode Pembayaran</label>
+                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent mt-1" id="payment_code_input" name="payment_code" placeholder="XXXXXX" required maxlength="10" style="text-transform: uppercase;">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition duration-200 flex items-center justify-center">
+                    <i class="fas fa-lock mr-2"></i>Konfirmasi & Bayar
+                </button>
+            </form>
+            {% else %}
+            <p class="text-center text-red-600">Data booking tidak dapat dimuat untuk pembayaran.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="text-center text-gray-600 py-4">
+    &copy; {{ current_year }} PaymentGate - Konfirmasi Pembayaran.
+</div>
+{% endblock footer_text %}

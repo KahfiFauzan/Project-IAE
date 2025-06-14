@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TicketMaster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="bg-gray-100">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-2">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <i class="fas fa-ticket-alt text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-800">TicketMaster Dashboard</span>
+            </a>
+            <div>
+                <!-- Link navigasi masa depan bisa ditambahkan di sini -->
+                <a href="http://localhost:5000/graphql" target="_blank" class="text-gray-600 hover:text-blue-600">GraphQL API</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-6">
+        <!-- Bagian Ringkasan Statistik -->
+        <section id="stats-section" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Card untuk Total Bookings -->
+            <div class="bg-white p-6 rounded-lg shadow-lg flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Total Booking</p>
+                    <p id="total-bookings" class="text-3xl font-bold text-gray-800">...</p>
+                </div>
+                <div class="bg-blue-100 text-blue-600 rounded-full p-3">
+                    <i class="fas fa-calendar-check fa-lg"></i>
+                </div>
+            </div>
+            <!-- Card untuk Total Tickets -->
+            <div class="bg-white p-6 rounded-lg shadow-lg flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Tiket Aktif</p>
+                    <p id="total-tickets" class="text-3xl font-bold text-gray-800">...</p>
+                </div>
+                <div class="bg-green-100 text-green-600 rounded-full p-3">
+                    <i class="fas fa-ticket-alt fa-lg"></i>
+                </div>
+            </div>
+            <!-- Card untuk Total Users -->
+            <div class="bg-white p-6 rounded-lg shadow-lg flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Total Pengguna</p>
+                    <p id="total-users" class="text-3xl font-bold text-gray-800">...</p>
+                </div>
+                <div class="bg-purple-100 text-purple-600 rounded-full p-3">
+                    <i class="fas fa-users fa-lg"></i>
+                </div>
+            </div>
+            <!-- Card untuk Total Vehicles -->
+            <div class="bg-white p-6 rounded-lg shadow-lg flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Total Kendaraan</p>
+                    <p id="total-vehicles" class="text-3xl font-bold text-gray-800">...</p>
+                </div>
+                <div class="bg-yellow-100 text-yellow-600 rounded-full p-3">
+                    <i class="fas fa-bus fa-lg"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Daftar Layanan -->
+        <section>
+             <h2 class="text-2xl font-semibold mb-4 text-gray-700">Akses Layanan Mikro</h2>
+             <div id="services-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                 <!-- Daftar layanan akan diisi oleh JavaScript -->
+             </div>
+        </section>
+    </main>
+
+    <script>
+        // URL GraphQL Gateway (diakses dari browser)
+        const GRAPHQL_ENDPOINT = 'http://localhost:5000/graphql';
+
+        // Fungsi untuk mengambil semua data ringkasan
+        async function fetchDashboardData() {
+            const query = `
+                query DashboardSummary {
+                    allBookings { id }
+                    allTickets { id }
+                    allUsers { id }
+                    allVehicles { id }
+                }
+            `;
+
+            try {
+                const response = await fetch(GRAPHQL_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Gagal terhubung ke GraphQL Gateway');
+                }
+
+                const result = await response.json();
+                if (result.errors) {
+                    console.error("GraphQL Errors:", result.errors);
+                    throw new Error('Terjadi kesalahan pada server GraphQL');
+                }
+                
+                // Update UI dengan data yang didapat
+                updateStats(result.data);
+
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+                document.getElementById('stats-section').innerHTML = `<p class="text-red-500 col-span-4 text-center">${error.message}</p>`;
+            }
+        }
+
+        // Fungsi untuk mengupdate kartu statistik
+        function updateStats(data) {
+            document.getElementById('total-bookings').textContent = data.allBookings?.length ?? 'N/A';
+            document.getElementById('total-tickets').textContent = data.allTickets?.length ?? 'N/A';
+            document.getElementById('total-users').textContent = data.allUsers?.length ?? 'N/A';
+            document.getElementById('total-vehicles').textContent = data.allVehicles?.length ?? 'N/A';
+        }
+        
+        // Fungsi untuk menampilkan daftar layanan
+        function renderServiceLinks() {
+            const services = [
+                { name: "Manajemen Booking", url: "http://localhost:5001", icon: "fa-calendar-check", color: "blue" },
+                { name: "Manajemen Tiket", url: "http://localhost:5003", icon: "fa-ticket-alt", color: "green" },
+                { name: "Manajemen Pengguna", url: "http://localhost:5006", icon: "fa-users", color: "purple" },
+                { name: "Manajemen Kendaraan", url: "http://localhost:5008", icon: "fa-bus", color: "yellow" },
+                { name: "Manajemen Rute", url: "http://localhost:5005", icon: "fa-route", color: "indigo" },
+                { name: "Manajemen Pembayaran", url: "http://localhost:5002", icon: "fa-credit-card", color: "pink" },
+                { name: "Manajemen Driver", url: "http://localhost:5004", icon: "fa-id-card", color: "teal" },
+            ];
+            
+            const container = document.getElementById('services-list');
+            container.innerHTML = ''; // Kosongkan container
+            
+            services.forEach(service => {
+                const card = `
+                    <a href="${service.url}" target="_blank" class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all flex items-center space-x-4">
+                        <div class="bg-${service.color}-100 text-${service.color}-600 rounded-full p-4">
+                            <i class="fas ${service.icon} fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">${service.name}</h3>
+                            <p class="text-sm text-gray-500">Buka di tab baru</p>
+                        </div>
+                    </a>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // Jalankan fungsi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDashboardData();
+            renderServiceLinks();
+        });
+
+    </script>
+</body>
+</html>

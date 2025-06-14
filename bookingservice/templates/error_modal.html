@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Error - TicketMaster{% endblock title %}
+
+{% block page_header %}
+<header class="bg-red-600 text-white shadow-lg" role="banner">
+    <div class="container mx-auto px-4 py-12 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2 flex items-center justify-center">
+            <i class="fas fa-exclamation-triangle mr-2" aria-hidden="true"></i>Terjadi Kesalahan
+        </h1>
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg transition-all duration-300 mt-4">
+        <div class="p-6 text-center">
+            <h2 class="text-xl font-bold text-red-600 mb-4">Oops! Ada Masalah</h2>
+            <p class="text-lg text-gray-700 mb-4">{{ message or "Terjadi kesalahan yang tidak diketahui." }}</p>
+            <hr class="my-4 border-gray-200">
+            <div class="flex justify-center gap-2 flex-wrap">
+                <a href="{{ request.referrer or url_for('index') }}"
+                   class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-800 rounded-lg hover:bg-gray-200 transition-colors duration-200"
+                   aria-label="Kembali ke Halaman Sebelumnya">
+                    <i class="fas fa-arrow-left mr-2" aria-hidden="true"></i>Kembali
+                </a>
+                <a href="{{ url_for('index') }}"
+                   class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200"
+                   aria-label="Kembali ke Beranda">
+                    <i class="fas fa-home mr-2" aria-hidden="true"></i>Ke Beranda Booking
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="flex items-center justify-center space-x-2">
+    <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+    <span>© {{ current_year }} TicketMaster - Halaman Error</span>
+</div>
+{% endblock footer_text %}

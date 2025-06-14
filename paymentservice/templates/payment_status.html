@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Status Pembayaran" }} - PaymentGate{% endblock title %}
+
+{% block page_header %}
+<header class="bg-blue-800 text-white shadow-lg py-6">
+    <div class="container mx-auto text-center">
+        <h1 class="text-3xl md:text-4xl font-bold flex items-center justify-center">
+            <i class="fas fa-receipt mr-2"></i>PaymentGate
+        </h1>
+        <p class="text-lg md:text-xl opacity-90 mt-2">Status dan Riwayat Pembayaran Anda</p>
+    </div>
+</header>
+{% endblock page_header %}
+
+{% block page_content %}
+<div class="container mx-auto px-4 py-6">
+    {% if success_message %}
+    <div class="mb-6 p-4 bg-green-100 border-l-4 border-green-500 text-green-700 rounded-lg" role="alert">
+        <h5 class="font-semibold flex items-center mb-1"><i class="fas fa-check-circle mr-2"></i>Berhasil!</h5>
+        <p class="mt-1">{{ success_message }}</p>
+        <button type="button" class="text-green-700 hover:text-green-900 mt-2 ml-auto" aria-label="Tutup Notifikasi" onclick="this.parentElement.style.display='none'">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    {% endif %}
+
+    <div class="flex justify-between items-center mb-6 border-b-2 border-blue-800 pb-2">
+        <h3 class="text-2xl font-semibold">Riwayat Pembayaran</h3>
+        <form method="GET" action="{{ url_for('index') }}" class="flex items-center">
+            <label for="status_filter_select" class="sr-only">Filter berdasarkan status:</label>
+            <select name="status_filter" id="status_filter_select" class="p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mr-2">
+                <option value="all" {% if current_filter == 'all' %}selected{% endif %}>Semua Status</option>
+                <option value="completed" {% if current_filter == 'completed' %}selected{% endif %}>Lunas (Completed)</option>
+                <option value="pending" {% if current_filter == 'pending' %}selected{% endif %}>Menunggu (Pending)</option>
+                <option value="failed" {% if current_filter == 'failed' %}selected{% endif %}>Gagal (Failed)</option>
+                <option value="refunded" {% if current_filter == 'refunded' %}selected{% endif %}>Dikembalikan (Refunded)</option>
+                <option value="cancelled_by_admin" {% if current_filter == 'cancelled_by_admin' %}selected{% endif %}>Dibatalkan Admin</option>
+            </select>
+            <button type="submit" class="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 inline-flex items-center">
+                <i class="fas fa-filter mr-1"></i>Filter
+            </button>
+        </form>
+    </div>
+
+    {% if payments %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for payment in payments %}
+        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200">
+            <div class="p-6 text-center rounded-t-xl
+                {% if payment.payment_status == 'completed' %}bg-green-600
+                {% elif payment.payment_status == 'pending' %}bg-yellow-600
+                {% elif payment.payment_status == 'failed' %}bg-red-600
+                {% elif payment.payment_status == 'refunded' %}bg-blue-300
+                {% elif payment.payment_status == 'cancelled_by_admin' %}bg-gray-600
+                {% else %}bg-gray-400{% endif %} text-white">
+                <div class="text-2xl mb-2">
+                    {% if payment.payment_status == 'completed' %}<i class="fas fa-check-circle"></i>
+                    {% elif payment.payment_status == 'pending' %}<i class="fas fa-hourglass-half"></i>
+                    {% elif payment.payment_status == 'failed' %}<i class="fas fa-times-circle"></i>
+                    {% elif payment.payment_status == 'refunded' %}<i class="fas fa-undo-alt"></i>
+                    {% elif payment.payment_status == 'cancelled_by_admin' %}<i class="fas fa-ban"></i>
+                    {% else %}<i class="fas fa-question-circle"></i>{% endif %}
+                </div>
+                <p class="text-lg font-semibold">{{ payment.payment_status|capitalize|replace('_', ' ') }}</p>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-1 gap-2 text-sm">
+                    <p><span class="font-medium text-gray-600">ID Payment:</span> #P{{ payment.id }}</p>
+                    <p><span class="font-medium text-gray-600">ID Booking:</span> #B{{ payment.booking_id }}</p>
+                    <p><span class="font-medium text-gray-600">Pelanggan:</span> {{ payment.customer_name or 'N/A' }}</p>
+                    <p><span class="font-medium text-gray-600">Rute:</span> {{ payment.display_route }}</p>
+                    <p><span class="font-medium text-gray-600">Jadwal:</span> {{ payment.display_departure_time }}</p>
+                    <p><span class="font-medium text-gray-600">Driver:</span> {{ payment.display_driver_name }}</p>
+                    <p><span class="font-medium text-gray-600">Kendaraan:</span> {{ payment.display_vehicle_plate }}</p>
+                    {% if payment.display_route_duration != 'N/A' %}<p><span class="font-medium text-gray-600">Durasi:</span> {{ payment.display_route_duration }}</p>{% endif %}
+                    {% if payment.display_route_distance != 'N/A' %}<p><span class="font-medium text-gray-600">Jarak:</span> {{ payment.display_route_distance }}</p>{% endif %}
+                    <p><span class="font-medium text-gray-600">Total Dibayar:</span> <span class="text-xl font-bold text-blue-600">Rp {{ '{:,}'.format(payment.amount)|replace(',', '.') }}</span></p>
+                    {% if payment.payment_code_used %}
+                    <p><span class="font-medium text-gray-600">Kode Dipakai:</span> <span class="text-blue-600 font-mono">{{ payment.payment_code_used }}</span></p>
+                    {% endif %}
+                </div>
+                <div class="mt-4 text-right">
+                    <a href="{{ url_for('edit_payment_status', payment_id=payment.id) }}" class="inline-flex items-center px-3 py-2 bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition-colors duration-200">
+                        <i class="fas fa-edit mr-1"></i>Edit Status
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="bg-white rounded-xl shadow-lg p-6 text-center mt-6">
+        <div class="text-4xl text-gray-400 mb-4"><i class="fas fa-file-invoice-dollar"></i></div>
+        <p class="text-lg text-gray-500 mb-4">Tidak ada riwayat pembayaran untuk filter ini.</p>
+        <a href="http://localhost:5001/" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            <i class="fas fa-ticket-alt mr-2"></i>Pesan Tiket Sekarang
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock page_content %}
+
+{% block footer_text %}
+<div class="text-center text-gray-600 py-4">
+    &copy; {{ current_year }} PaymentService - Riwayat Pembayaran.
+</div>
+{% endblock footer_text %}

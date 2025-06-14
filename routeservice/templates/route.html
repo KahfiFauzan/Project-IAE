@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title or "Manajemen Rute" }} - RouteService{% endblock title %}
+
+{% block page_content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover animate-fade-in">
+        <div class="flex items-center">
+            <div class="bg-blue-100 p-3 rounded-full">
+                <i class="fas fa-map-marked-alt text-blue-600 text-xl"></i>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm text-gray-600">Total Rute</p>
+                <p class="text-2xl font-bold text-gray-800">{{ routes|length }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover animate-fade-in" style="animation-delay: 0.1s">
+        <div class="flex items-center">
+            <div class="bg-green-100 p-3 rounded-full">
+                <i class="fas fa-clock text-green-600 text-xl"></i>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm text-gray-600">Rata-rata Durasi</p>
+                <p class="text-2xl font-bold text-gray-800">3.5 Jam</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover animate-fade-in" style="animation-delay: 0.2s">
+        <div class="flex items-center">
+            <div class="bg-purple-100 p-3 rounded-full">
+                <i class="fas fa-road text-purple-600 text-xl"></i>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm text-gray-600">Rute Aktif</p>
+                <p class="text-2xl font-bold text-gray-800">{{ routes|length }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+    <div class="xl:col-span-2">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden animate-fade-in" style="animation-delay: 0.3s">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+                <h2 class="text-xl font-semibold text-white flex items-center">
+                    <i class="fas fa-list-ul mr-3"></i>
+                    Daftar Rute Perjalanan
+                </h2>
+            </div>
+
+            <div class="p-6">
+                {% if routes %}
+                <div class="space-y-4">
+                    {% for route in routes %}
+                    <div class="route-card rounded-xl p-6 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-3">
+                                    <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-map-marker-alt text-blue-600"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-800">{{ route.origin }} → {{ route.destination }}</h3>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div class="flex items-center text-sm text-gray-600">
+                                        <i class="fas fa-clock mr-2 text-green-500"></i>
+                                        <span><strong>Durasi:</strong> {{ route.duration }}</span>
+                                    </div>
+                                    <div class="flex items-center text-sm text-gray-600">
+                                        <i class="fas fa-route mr-2 text-purple-500"></i>
+                                        <span><strong>Jarak:</strong> {{ route.distance }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <i class="fas fa-id-badge mr-1"></i>
+                                    <span>ID: #{{ route.id }}</span>
+                                </div>
+                            </div>
+
+                            <div class="flex space-x-2">
+                                <a href="{{ url_for('edit_route', route_id=route.id) }}" class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-lg transition-colors" title="Edit Rute">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form action="{{ url_for('delete_route', route_id=route.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus rute {{ route.origin }} - {{ route.destination }}?');">
+                                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white p-2 rounded-lg transition-colors" title="Hapus Rute">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-12">
+                    <div class="bg-gray-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map text-gray-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-600 mb-2">Belum Ada Rute</h3>
+                    <p class="text-gray-500">Mulai dengan menambahkan rute pertama Anda</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="xl:col-span-1">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden animate-fade-in" style="animation-delay: 0.4s">
+            <div class="bg-gradient-to-r from-green-600 to-green-700 px-6 py-4">
+                <h2 class="text-xl font-semibold text-white flex items-center">
+                    <i class="fas fa-plus-circle mr-3"></i>
+                    Tambah Rute Baru
+                </h2>
+            </div>
+
+            <div class="p-6">
+                <form action="{{ url_for('add_route') }}" method="POST" class="space-y-6 needs-validation" novalidate>
+                    <div class="floating-label">
+                        <input type="text" id="origin" name="origin" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none transition-colors" placeholder=" " required>
+                        <label for="origin" class="text-gray-500 font-medium">Kota Asal</label>
+                    </div>
+
+                    <div class="floating-label">
+                        <input type="text" id="destination" name="destination" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none transition-colors" placeholder=" " required>
+                        <label for="destination" class="text-gray-500 font-medium">Kota Tujuan</label>
+                    </div>
+
+                    <div class="floating-label">
+                        <input type="text" id="duration" name="duration" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none transition-colors" placeholder=" " required>
+                        <label for="duration" class="text-gray-500 font-medium">Durasi Perjalanan</label>
+                    </div>
+
+                    <div class="floating-label">
+                        <input type="text" id="distance" name="distance" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none transition-colors" placeholder=" " required>
+                        <label for="distance" class="text-gray-500 font-medium">Jarak Tempuh</label>
+                    </div>
+
+                    <button type="submit" class="w-full btn-gradient text-black py-3 px-6 rounded-xl font-semibold text-lg shadow-lg">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        Tambah Rute
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl p-6 mt-6 animate-fade-in" style="animation-delay: 0.5s">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-bolt mr-2 text-yellow-500"></i>
+                Aksi Cepat
+            </h3>
+            <div class="space-y-3">
+                <a href="{{ url_for('api_routes') }}" target="_blank" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 py-3 px-4 rounded-lg transition-colors text-left block">
+                    <i class="fas fa-code mr-2"></i>
+                    API Endpoint
+                </a>
+                <button class="w-full bg-green-50 hover:bg-green-100 text-green-700 py-3 px-4 rounded-lg transition-colors text-left" onclick="exportData()">
+                    <i class="fas fa-download mr-2"></i>
+                    Export Data JSON
+                </button>
+                <button class="w-full bg-purple-50 hover:bg-purple-100 text-purple-700 py-3 px-4 rounded-lg transition-colors text-left" onclick="showStats()">
+                    <i class="fas fa-chart-bar mr-2"></i>
+                    Lihat Statistik
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock page_content %}
+
+{% block page_scripts %}
+<script>
+    // Bootstrap-like form validation for Tailwind
+    (function() {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    // Add visual feedback
+                    const inputs = form.querySelectorAll('input[required]');
+                    inputs.forEach(input => {
+                        if (!input.value.trim()) {
+                            input.classList.add('border-red-500');
+                            input.classList.remove('border-gray-300');
+                        } else {
+                            input.classList.remove('border-red-500');
+                            input.classList.add('border-gray-300');
+                        }
+                    });
+                }
+            }, false);
+        });
+    })();
+
+    // Export data function
+    function exportData() {
+        fetch('{{ url_for("api_routes") }}')
+            .then(response => response.json())
+            .then(data => {
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'routes_data.json';
+                link.click();
+                URL.revokeObjectURL(url);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Gagal mengexport data');
+            });
+    }
+
+    // Show stats function
+    function showStats() {
+        const totalRoutes = {{ routes|length }};
+        let totalDistance = 0;
+
+        {% for route in routes %}
+        // Simple parsing for demo - in real app you'd want better parsing
+        const distance = '{{ route.distance }}'.match(/\d+/);
+        if (distance) totalDistance += parseInt(distance[0]);
+        {% endfor %}
+
+        alert(`Statistik Rute:
+
+Total Rute: ${totalRoutes}
+Perkiraan Total Jarak: ${totalDistance} KM
+
+Catatan: Statistik ini adalah perhitungan sederhana untuk demo.`);
+    }
+
+    // Add real-time validation
+    document.querySelectorAll('input[required]').forEach(input => {
+        input.addEventListener('blur', function() {
+            if (!this.value.trim()) {
+                this.classList.add('border-red-500');
+                this.classList.remove('border-gray-300');
+            } else {
+                this.classList.remove('border-red-500');
+                this.classList.add('border-gray-300');
+            }
+        });
+
+        input.addEventListener('input', function() {
+            if (this.value.trim()) {
+                this.classList.remove('border-red-500');
+                this.classList.add('border-gray-300');
+            }
+        });
+    });
+</script>
+{% endblock page_scripts %}
