@@ -122,9 +122,33 @@ def delete_route(route_id):
         flash("Rute tidak ditemukan untuk dihapus.", "warning")
     return redirect(url_for('show_routes'))
 
-@app.route('/api/routes', methods=['GET'])
+@app.route('/api/routes', methods=['GET', 'POST'])
 def api_routes():
-    routes = Route.query.all()
+    if request.method == 'POST':
+        # JSON API: GraphQL gateway's createRoute mutation uses this endpoint.
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({'error': 'Request body must be a JSON object'}), 400
+
+        field_limits = {'origin': 100, 'destination': 100, 'duration': 50, 'distance': 50}
+        values = {}
+        for field, max_length in field_limits.items():
+            value = payload.get(field)
+            if not isinstance(value, str) or not value.strip() or len(value.strip()) > max_length:
+                return jsonify({'error': f'{field} is required (1-{max_length} characters)'}), 400
+            values[field] = value.strip()
+
+        try:
+            new_route = Route(**values)
+            db.session.add(new_route)
+            db.session.commit()
+            return jsonify(new_route.to_dict()), 201
+        except Exception:
+            db.session.rollback()
+            app.logger.exception('Failed to create route via REST API')
+            return jsonify({'error': 'Could not save route'}), 500
+
+    routes = Route.query.order_by(Route.id).all()
     return jsonify([
         {
             'id': r.id,
@@ -148,32 +172,21 @@ def get_route_api(route_id):
         })
     return jsonify({"error": "Route not found"}), 404
 
+@app.get('/health')
+def health():
+    return jsonify({'status': 'ok', 'service': 'routeservice'})
+
+
 if __name__ == '__main__':
+    # Keep existing SQLite data intact across restarts.
     with app.app_context():
-        print("--- Initiating aggressive Route DB migration for development ---")
-        try:
-            # Drop all existing tables (use with caution in production!)
-            db.drop_all()
-            print("Dropped existing Route table.")
-        except Exception as e:
-            print(f"Warning: Could not drop existing Route table (might not exist): {e}")
-
-        # Create all tables according to the latest schema
         db.create_all()
-        print("Created new Route table with updated schema.")
-
-        # Seed initial data if the table is empty after creation
-        if Route.query.count() == 0:
-            initial_routes = [
-                Route(origin='Bekasi', destination='Bogor', duration='3 Jam', distance='40 KM'),
-                Route(origin='Jakarta', destination='Bandung', duration='4 Jam', distance='150 KM'),
-                Route(origin='Yogyakarta', destination='Semarang', duration='4 Jam', distance='350 KM'),
-                Route(origin='Bogor', destination='Bekasi', duration='3 Jam', distance='40 KM')
-            ]
-            db.session.bulk_save_objects(initial_routes)
+        if Route.query.first() is None and os.getenv('SEED_DEMO_ROUTES', '1') == '1':
+            db.session.add_all([
+                Route(origin='Jakarta', destination='Bandung', duration='3 Jam', distance='150 KM'),
+                Route(origin='Bekasi', destination='Bogor', duration='2 Jam', distance='40 KM'),
+            ])
             db.session.commit()
-            print("Initial routes seeded for RouteService.")
-        else:
-            print("Route database already has data after creation. Skipping initial seeding (unexpected but handled).")
-        print("--- Route DB migration completed ---")
-    app.run(port=5005, debug=True)
+            print('Created initial demo routes')
+
+    app.run(host='0.0.0.0', port=5005, debug=os.getenv('FLASK_DEBUG', '0') == '1')

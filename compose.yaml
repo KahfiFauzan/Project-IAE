@@ -1,102 +1,91 @@
+# Project IAE: access services from your PC on localhost.
+# Inside Docker, gateway calls services using Compose DNS (python-* service names).
 services:
   python-bookingservice:
     build:
       context: ./bookingservice
-      dockerfile: ../bookingserviceDockerfile
-    container_name: python-bookingservice
-    restart: unless-stopped
-    init: true
+      dockerfile: Dockerfile
     ports:
-      - "5001:5001"
-    networks:
-      - backend
-    # env_file: .env  # Uncomment if .env file exists in ./bookingservice
+      - "127.0.0.1:5001:5001"
+    networks: [backend]
 
   python-driverservice:
     build:
       context: ./driverservice
-      dockerfile: ../driverserviceDockerfile
-    container_name: python-driverservice
-    restart: unless-stopped
-    init: true
+      dockerfile: Dockerfile
     ports:
-      - "5004:5004"
-    networks:
-      - backend
-    # env_file: .env  # Uncomment if .env file exists in ./driverservice
+      - "127.0.0.1:5004:5004"
+    networks: [backend]
 
   python-graphql_gateway:
     build:
       context: ./graphql_gateway
-      dockerfile: ../graphql_gatewayDockerfile
-    container_name: python-graphql_gateway
-    restart: unless-stopped
-    init: true
+      dockerfile: Dockerfile
     ports:
-      - "5000:5000"
-    networks:
-      - backend
-    # env_file: .env  # Uncomment if .env file exists in ./graphql_gateway
+      - "127.0.0.1:5000:5000"
+    environment:
+      BOOKING_SERVICE_URL: http://python-bookingservice:5001
+      DRIVER_SERVICE_URL: http://python-driverservice:5004
+      PAYMENT_SERVICE_URL: http://python-paymentservice:5002
+      ROUTE_SERVICE_URL: http://python-routeservice:5005
+      TICKET_SERVICE_URL: http://python-ticketservice:5003
+      VEHICLE_SERVICE_URL: http://python-vehicleservice:5008
+      USER_SERVICE_URL: http://python-userservice:5006
     depends_on:
-      - python-bookingservice
-      - python-driverservice
-      - python-paymentservice
       - python-routeservice
-      - python-ticketservice
-      - python-vehicleservice
+      - python-userservice
+    networks: [backend]
 
   python-paymentservice:
     build:
       context: ./paymentservice
-      dockerfile: ../paymentserviceDockerfile
-    container_name: python-paymentservice
-    restart: unless-stopped
-    init: true
+      dockerfile: Dockerfile
     ports:
-      - "5002:5002"
-    networks:
-      - backend
-    # env_file: .env  # Uncomment if .env file exists in ./paymentservice
+      - "127.0.0.1:5002:5002"
+    networks: [backend]
 
   python-routeservice:
     build:
       context: ./routeservice
-      dockerfile: ../routeserviceDockerfile
-    container_name: python-routeservice
-    restart: unless-stopped
-    init: true
+      dockerfile: Dockerfile
     ports:
-      - "5005:5005"
-    networks:
-      - backend
-    # env_file: .env  # Uncomment if .env file exists in ./routeservice
+      - "127.0.0.1:5005:5005"
+    environment:
+      SEED_DEMO_ROUTES: "1"
+    volumes:
+      - routes_data:/app/databases
+    networks: [backend]
 
   python-ticketservice:
     build:
       context: ./ticketservice
-      dockerfile: ../ticketserviceDockerfile
-    container_name: python-ticketservice
-    restart: unless-stopped
-    init: true
+      dockerfile: Dockerfile
     ports:
-      - "5003:5003"
-    networks:
-      - backend
-    # env_file: .env  # Uncomment if .env file exists in ./ticketservice
+      - "127.0.0.1:5003:5003"
+    networks: [backend]
 
   python-vehicleservice:
     build:
       context: ./vehicleservice
-      dockerfile: ../vehicleserviceDockerfile
-    container_name: python-vehicleservice
-    restart: unless-stopped
-    init: true
+      dockerfile: Dockerfile
     ports:
-      - "5008:5008"
-    networks:
-      - backend
-    # env_file: .env  # Uncomment if .env file exists in ./vehicleservice
+      - "127.0.0.1:5008:5008"
+    networks: [backend]
+
+  python-userservice:
+    build:
+      context: ./userservice
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5006:5006"
+    volumes:
+      - users_data:/app/databases
+    networks: [backend]
 
 networks:
   backend:
     driver: bridge
+
+volumes:
+  routes_data:
+  users_data:
