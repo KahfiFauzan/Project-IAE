@@ -81,7 +81,7 @@
 
     <script>
         // URL GraphQL Gateway (diakses dari browser)
-        const GRAPHQL_ENDPOINT = 'http://localhost:5000/graphql';
+        const GRAPHQL_ENDPOINT = new URLSearchParams(window.location.search).get('graphql') || 'http://127.0.0.1:5050/graphql';
 
         // Fungsi untuk mengambil semua data ringkasan
         async function fetchDashboardData() {

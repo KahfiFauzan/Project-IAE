@@ -1,55 +1,65 @@
 # Project IAE — TicketMaster REST API + GraphQL
 
-Enterprise Application Integration academic project: Python microservices with a GraphQL gateway.
+**Enterprise Application Integration (EAI)** · Academic Python microservices project · 2025, tested locally on 28 November 2026.
 
-## Ready-to-test demo: Route Service → REST API → GraphQL
+This repository contains a multi-service ticketing / booking application. The **verified working example** is the integration between a **Route Service REST API** (Flask + SQLite) and a **GraphQL Gateway** (Flask + graphql-core). The wider legacy booking, ticket, payment, driver, vehicle and user services are still prototype / integration work and have not all been validated.
 
-The Route Service stores origin, destination, duration and distance in SQLite. The gateway uses HTTP requests to read/write those records; it does not generate fake GraphQL results.
+## End-to-end proof: Route Service ↔ GraphQL
 
 ```text
-Chrome / PowerShell
-    | GraphQL query or mutation
-    v
-localhost:5000/graphql (GraphQL Gateway)
-    | REST GET / POST
-    v
-python-routeservice:5005/api/routes
-    |
-    v
-SQLite (persistent Docker volume)
+Browser GraphQL Tester (GET /graphql)          REST API consumer (GET/POST)
+                 |                                    |
+                 v                                    |
+       GraphQL Gateway :5050 (local)                  |
+          Query / Mutation                            |
+                 | HTTP GET/POST                      |
+                 v                                    v
+       Route Service REST API :5005  <---------------+
+                   |
+                   v
+             SQLite routes.db
 ```
 
-### 1. Pull in GitHub Desktop
+### Features confirmed by the user's local test
 
-Open KahfiFauzan/Project-IAE in GitHub Desktop; click Fetch origin, then Pull origin. Select Repository > Open in Terminal (PowerShell) in the project folder.
+- `GET http://127.0.0.1:5005/api/routes` returned four existing routes (Bekasi–Bogor, Jakarta–Bandung, Yogyakarta–Semarang, Bogor–Bekasi).
+- GraphQL `allRoutes` returned those same four route records.
+- GraphQL `createRoute` mutation created **Bandung → Surabaya**, duration **10 Jam**, distance **700 KM**, with ID **5**.
+- GraphQL `route(id: "5")` returned the newly created record with the same values.
+- This demonstrates **GraphQL mutation → Route REST POST → SQLite → Route REST GET → GraphQL query** on the user's local Windows machine **without Docker**.
 
-### 2. Start the two services
+These findings are based on results manually shared from the user's local run on 28 November 2026. They are **not** evidence of production deployment, a public live API, or automated coverage of all other services. Distances are example strings, not computed real-world distances.
 
-Install and open Docker Desktop with Linux containers, then run:
+## Quick start on Windows — NO DOCKER REQUIRED
+
+**Requirements:** Python 3.11, Git / GitHub Desktop, PowerShell.
+
+Pull the latest repository in GitHub Desktop (**Fetch origin → Pull origin**) and open the repository folder in PowerShell.
 
 ```powershell
-docker compose up --build -d
-docker compose ps
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r routeservice\requirements.txt -r graphql_gateway\requirements.txt
 ```
 
-Only Route Service and GraphQL Gateway start by default; unfinished services use the optional legacy profile. Existing SQLite data are retained on restart.
-
-### 3. Test the REST API
-
-Open http://localhost:5005/api/routes in Chrome. First launch inserts two example routes if the database is empty.
-
-Example POST from Windows PowerShell:
+### Terminal 1 — REST API
 
 ```powershell
-$json = @{ origin = 'Bandung'; destination = 'Semarang'; duration = '6 Jam'; distance = '365 KM' } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri 'http://localhost:5005/api/routes' -ContentType 'application/json' -Body $json
+.\.venv\Scripts\python.exe routeservice\route_service.py
 ```
 
-A valid request returns HTTP 201 with the newly saved route JSON. Invalid or blank fields return HTTP 400.
+Open http://127.0.0.1:5005/api/routes to inspect JSON records. On a new empty DB, example routes may be seeded automatically. Existing DB records are retained on restart.
 
-### 4. Test GraphQL query
+### Terminal 2 — GraphQL Gateway
 
-Open http://localhost:5000/graphql and click Run GraphQL. The built-in browser tester does not need a GitHub token or external CDN.
+Open a **second terminal** in the same root folder and keep Terminal 1 running.
+
+```powershell
+.\.venv\Scripts\python.exe -c "from graphql_gateway.app import app; app.run(host='127.0.0.1', port=5050, debug=False, use_reloader=False)"
+```
+
+Open **http://127.0.0.1:5050/graphql** and click **Run GraphQL**. Port `5050` is used in this Windows setup because port `5000` returned HTTP 403 on the user's machine; either port is valid when it is free. Use `http://`, not `https://`.
+
+### 1) Read routes using GraphQL Query
 
 ```graphql
 query {
@@ -63,21 +73,15 @@ query {
 }
 ```
 
-Or get one route:
-
-```graphql
-query { route(id: "1") { id origin destination duration distance } }
-```
-
-### 5. Test GraphQL mutation (creates data through REST)
+### 2) Create a route using GraphQL Mutation
 
 ```graphql
 mutation {
   createRoute(input: {
-    origin: "Jakarta"
+    origin: "Bandung"
     destination: "Surabaya"
-    duration: "9 Jam"
-    distance: "780 KM"
+    duration: "10 Jam"
+    distance: "700 KM"
   }) {
     id
     origin
@@ -88,45 +92,99 @@ mutation {
 }
 ```
 
-Run the allRoutes query again. The new row must appear; you can also refresh the REST endpoint to verify that data was actually stored in the Route Service database.
+Response observed during the local test:
 
-GraphQL POST using PowerShell:
-
-```powershell
-$body = @{ query = 'query { allRoutes { id origin destination duration distance } }' } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri 'http://localhost:5000/graphql' -ContentType 'application/json' -Body $body
+```json
+{
+  "data": {
+    "createRoute": {
+      "id": "5",
+      "origin": "Bandung",
+      "destination": "Surabaya",
+      "duration": "10 Jam",
+      "distance": "700 KM"
+    }
+  }
+}
 ```
 
-### 6. Run automated gateway tests
+**Warning:** Re-running this mutation creates another row; the ID will then be different.
 
-```powershell
-docker compose exec python-graphql_gateway python -m unittest discover -s tests -v
+### 3) Read the newly created route by ID
+
+```graphql
+query {
+  route(id: "5") {
+    id
+    origin
+    destination
+    duration
+    distance
+  }
+}
 ```
 
-Tests use a mocked REST server response to verify the GraphQL query/mutation contract. The browser demo above is needed to validate the real two-container integration.
+Local response confirmed:
 
-### 7. Optional original TicketMaster dashboard
-
-The original index.html used allUsers, which did not exist in the gateway. It now queries allRoutes instead. For local browser use:
-
-```powershell
-python -m http.server 8080
+```json
+{
+  "data": {
+    "route": {
+      "id": "5",
+      "origin": "Bandung",
+      "destination": "Surabaya",
+      "duration": "10 Jam",
+      "distance": "700 KM"
+    }
+  }
+}
 ```
 
-Then open http://localhost:8080/. Only route service starts by default, so the booking/ticket/vehicle summaries may show an unavailable upstream error until those legacy services have been separately repaired.
+### 4) Test REST POST directly (optional)
 
-### Troubleshooting
+```powershell
+$payload = @{origin='Jakarta'; destination='Cirebon'; duration='3 Jam'; distance='215 KM'} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:5005/api/routes' -ContentType 'application/json' -Body $payload
+```
 
-- If docker is not recognized: install Docker Desktop, open it, and use Linux containers.
-- If ports 5000 or 5005 are in use, stop the conflicting program or change the host-side port number in compose.yaml.
-- Check service logs with: docker compose logs -f python-graphql_gateway python-routeservice
-- Stop without deleting data: docker compose down
-- Avoid docker compose down -v unless you intentionally want to remove stored routes.
+## Optional Docker workflow
 
-### Limitations and security
+Docker is **not required** for the working example above. If Docker Desktop is installed, the same demo can be started with:
 
-- For development/demo on localhost only. The REST POST endpoint is not authenticated; do not publish it to the internet.
-- Route distances are sample free-text values, not real geospatial calculations.
-- Legacy microservices have not been verified in this change. Some contain insecure practices (including plaintext password storage in User Service) and are not production-ready.
-- Older repository history includes checked-in environments, logs and SQLite files; do not add real personal information or credentials.
-- These code changes and automated tests were prepared in GitHub, but a full Docker-based runtime verification must be performed on a machine with Docker installed.
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+- Docker GraphQL tester: http://127.0.0.1:5000/graphql
+- Docker REST API: http://127.0.0.1:5005/api/routes
+- The optional older services are behind the `legacy` profile.
+- Gateway automated tests: `docker compose exec python-graphql_gateway python -m unittest discover -s tests -v`.
+- Stop with `docker compose down` (retains named volumes). **Do not** use `docker compose down -v` unless you intend to erase the demo database.
+
+Tests are included for GraphQL → REST contracts, but the successful local manual result above does not mean all Docker configurations or legacy services were tested.
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| `routeservice/route_service.py` | Flask REST endpoints (`GET /api/routes`, `GET /api/routes/<id>`, `POST /api/routes`) and SQLite models |
+| `graphql_gateway/app.py` | GraphQL HTTP endpoint, custom query page, REST-backed resolvers |
+| `graphql_gateway/schema.graphql` | Schema: `allRoutes`, `route`, `createRoute` and legacy types |
+| `graphql_gateway/tests/test_graphql.py` | Mocked gateway contract tests |
+| `index.html` | Academic TicketMaster dashboard |
+| `compose.yaml` | Optional Docker Compose orchestration |
+
+## Security and limitations
+
+- This is a **local academic demo**, not a production payment, ticketing or public API service.
+- REST write routes are not authenticated; do not expose them to the open Internet.
+- Legacy User Service contains insecure plaintext password handling; do not deploy it unchanged.
+- Original repo history includes development files, database files, and logs. Review them before sharing sensitive information.
+- Port `5050` is the confirmed local GraphQL port; `5000` remains the default Docker port.
+
+### Portfolio
+
+[Visit the Project IAE case study](https://kahfifauzan.github.io/#iae-project) · [See all portfolio projects](https://kahfifauzan.github.io/#work)
+
+**Portfolio demos are browser-only simulations.** They show the verified integration flow using representative sample data but do not connect to your local `127.0.0.1` server or write to the real SQLite database.
