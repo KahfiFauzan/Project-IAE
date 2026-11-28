@@ -1,287 +1,229 @@
-import os
-import requests
+"""TicketMaster GraphQL gateway (graphql-core v3 + Flask).
+
+GraphQL endpoint: POST /graphql
+Browser query tester: GET /graphql
+All route data is fetched from Route Service REST API.
+"""
+import datetime
 import json
 import logging
-import datetime
-import graphene
-from flask import Flask
-from flask_graphql import GraphQLView
+import os
+import re
+from html import escape
+
+import requests
+from flask import Flask, jsonify, request, Response
 from flask_cors import CORS
-
-# --- Konfigurasi Logging ---
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler('graphql_gateway.log')
-    ]
+from graphql import (
+    build_schema, graphql_sync, GraphQLError, GraphQLScalarType
 )
-logger = logging.getLogger('GraphQLGateway')
+from graphql.language import value_from_ast_untyped
 
-# --- Inisialisasi Aplikasi Flask ---
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
+
 app = Flask(__name__)
-# Mengizinkan Cross-Origin Resource Sharing (CORS) untuk semua domain
-CORS(app)
-# Secret key untuk sesi, meskipun tidak banyak digunakan di gateway murni API
-app.secret_key = os.getenv('FLASK_SECRET_KEY_GRAPHQL', 'super_secret_graphql_key_for_gateway_54321')
+# This is a local development gateway; allow the local dashboard to query it.
+CORS(app, resources={r"/graphql": {"origins": [
+    "http://localhost:5000", "http://127.0.0.1:5000",
+    "http://localhost:5500", "http://127.0.0.1:5500"
+]}})
 
-# --- URL Layanan Mikro ---
-# Menggunakan os.getenv untuk fleksibilitas konfigurasi (Docker, dll.)
 SERVICE_URLS = {
-    'BOOKING_SERVICE': os.getenv('BOOKING_SERVICE_URL', 'http://localhost:5001'),
-    'TICKET_SERVICE': os.getenv('TICKET_SERVICE_URL', 'http://localhost:5003'),
-    'DRIVER_SERVICE': os.getenv('DRIVER_SERVICE_URL', 'http://localhost:5004'),
-    'VEHICLE_SERVICE': os.getenv('VEHICLE_SERVICE_URL', 'http://localhost:5008'),
-    'ROUTE_SERVICE': os.getenv('ROUTE_SERVICE_URL', 'http://localhost:5005'),
+    "BOOKING_SERVICE": os.getenv("BOOKING_SERVICE_URL", "http://127.0.0.1:5001").rstrip("/"),
+    "TICKET_SERVICE": os.getenv("TICKET_SERVICE_URL", "http://127.0.0.1:5003").rstrip("/"),
+    "DRIVER_SERVICE": os.getenv("DRIVER_SERVICE_URL", "http://127.0.0.1:5004").rstrip("/"),
+    "VEHICLE_SERVICE": os.getenv("VEHICLE_SERVICE_URL", "http://127.0.0.1:5008").rstrip("/"),
+    "ROUTE_SERVICE": os.getenv("ROUTE_SERVICE_URL", "http://127.0.0.1:5005").rstrip("/"),
 }
 
-# --- Fungsi Utilitas untuk Mengambil Data ---
-def fetch_data(url: str, service_name: str, timeout: int = 15):
-    """
-    Fungsi helper untuk mengambil data dari layanan mikro lain dengan error handling.
-    Timeout ditingkatkan untuk memberi waktu jika service tujuan juga melakukan fetch.
-    """
+SCHEMA_FILE = os.path.join(os.path.dirname(__file__), "schema.graphql")
+with open(SCHEMA_FILE, encoding="utf-8") as schema_file:
+    schema = build_schema(schema_file.read())
+
+# The schema retains a JSON scalar for seat-layout definitions.
+schema.type_map["JSON"].serialize = lambda value: value
+schema.type_map["JSON"].parse_value = lambda value: value
+schema.type_map["JSON"].parse_literal = lambda node, variables=None: value_from_ast_untyped(node, variables)
+
+
+def service_request(service, path, method="GET", payload=None):
+    url = SERVICE_URLS[service] + path
     try:
-        logger.info(f"Gateway: Mengambil data {service_name} dari {url}...")
-        response = requests.get(url, timeout=timeout)
-        response.raise_for_status()  # Error untuk status 4xx/5xx
-        data = response.json()
-        logger.info(f"Gateway: Berhasil mengambil data {service_name}.")
-        return data
-    except requests.exceptions.Timeout:
-        logger.error(f"Gateway: Timeout saat mengambil {service_name} dari {url}")
+        result = requests.request(method, url, json=payload, timeout=8)
+    except requests.RequestException as error:
+        logger.warning("Upstream %s unavailable: %s", service, error)
+        raise GraphQLError(f"{service} is unavailable") from error
+
+    if result.status_code == 404 and method == "GET":
         return None
-    except requests.exceptions.RequestException as e:
-        logger.error(f"Gateway: Gagal mengambil {service_name} dari {url}: {e}")
+    if result.status_code >= 400:
+        detail = "Request rejected by upstream service"
+        try:
+            response_json = result.json()
+            detail = response_json.get("error", detail)
+        except (ValueError, AttributeError):
+            pass
+        raise GraphQLError(f"{service}: {detail} (HTTP {result.status_code})")
+    try:
+        return result.json()
+    except ValueError as error:
+        raise GraphQLError(f"{service} returned invalid JSON") from error
+
+
+QUERY_ROUTES = {
+    "allBookings": ("BOOKING_SERVICE", "/api/bookings"),
+    "allTickets": ("TICKET_SERVICE", "/tickets"),
+    "allDrivers": ("DRIVER_SERVICE", "/api/drivers"),
+    "allVehicles": ("VEHICLE_SERVICE", "/api/vehicles"),
+    "allRoutes": ("ROUTE_SERVICE", "/api/routes"),
+}
+SINGLE_ROUTES = {
+    "booking": ("BOOKING_SERVICE", "/api/bookings"),
+    "ticket": ("TICKET_SERVICE", "/tickets"),
+    "driver": ("DRIVER_SERVICE", "/api/drivers"),
+    "vehicle": ("VEHICLE_SERVICE", "/api/vehicles"),
+    "route": ("ROUTE_SERVICE", "/api/routes"),
+}
+NESTED_ROUTES = {
+    ("Booking", "ticket"): ("TICKET_SERVICE", "/tickets", "ticket_id"),
+    ("Ticket", "route"): ("ROUTE_SERVICE", "/api/routes", "route_id"),
+    ("Ticket", "vehicle"): ("VEHICLE_SERVICE", "/api/vehicles", "vehicle_id"),
+    ("Ticket", "driver"): ("DRIVER_SERVICE", "/api/drivers", "driver_id"),
+}
+
+
+def camel_to_snake(name):
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+
+
+def resolve_field(source, info, **kwargs):
+    field = info.field_name
+    parent = info.parent_type.name
+    if parent == "Query":
+        if field in QUERY_ROUTES:
+            service, path = QUERY_ROUTES[field]
+            data = service_request(service, path)
+            if data is None:
+                raise GraphQLError(f"{service} did not return data")
+            if not isinstance(data, list):
+                raise GraphQLError(f"{service} response must be a list")
+            return data
+        if field in SINGLE_ROUTES:
+            service, path = SINGLE_ROUTES[field]
+            item_id = str(kwargs["id"])
+            if not item_id.isdecimal():
+                raise GraphQLError("id must be a positive integer")
+            return service_request(service, path + "/" + item_id)
+
+    if parent == "Mutation" and field == "createRoute":
+        route_fields = ("origin", "destination", "duration", "distance")
+        route_input = {key: kwargs["input"].get(key) for key in route_fields}
+        return service_request("ROUTE_SERVICE", "/api/routes", "POST", route_input)
+
+    if not isinstance(source, dict):
         return None
-    except json.JSONDecodeError:
-        logger.error(f"Gateway: Gagal mem-parsing JSON dari {service_name} di {url}. Respons: {response.text}")
-        return None
-
-# --- Definisi Custom Scalar untuk JSON ---
-# Graphene tidak memiliki tipe JSON bawaan, jadi kita gunakan JSONString.
-JSON = graphene.JSONString
-
-# --- Definisi Tipe GraphQL (Sesuai skema Anda) ---
-
-class Driver(graphene.ObjectType):
-    """Mewakili data seorang Driver."""
-    id = graphene.ID()
-    name = graphene.String()
-    age = graphene.Int()
-    active = graphene.Boolean()
-
-class Vehicle(graphene.ObjectType):
-    """Mewakili data sebuah Kendaraan."""
-    id = graphene.ID()
-    type = graphene.String()
-    plate = graphene.String()
-    capacity = graphene.Int()
-    seat_layout_definition = JSON
-
-    def resolve_seat_layout_definition(self, info):
-        # Resolver ini akan memanggil endpoint layout kursi dari VehicleService
-        # Ini memastikan data layout selalu up-to-date.
-        url = f"{SERVICE_URLS['VEHICLE_SERVICE']}/api/vehicles/{self.id}/seat_layout"
-        return fetch_data(url, f"seat layout untuk vehicle {self.id}")
-
-class Route(graphene.ObjectType):
-    """Mewakili data sebuah Rute perjalanan."""
-    id = graphene.ID()
-    origin = graphene.String()
-    destination = graphene.String()
-    duration = graphene.String()
-    distance = graphene.String()
-
-class Ticket(graphene.ObjectType):
-    """Mewakili data sebuah Tiket."""
-    id = graphene.ID()
-    route_id = graphene.Int()
-    vehicle_id = graphene.Int()
-    driver_id = graphene.Int()
-    price = graphene.Float()
-    departure_time = graphene.String()
-    departure_time_formatted = graphene.String()
-
-    # Field yang sudah ada di respons TicketService (flattened)
-    vehicle_capacity = graphene.Int()
-    route_origin = graphene.String()
-    route_destination = graphene.String()
-    route_duration = graphene.String()
-    route_distance = graphene.String()
-    available_seats = graphene.Int()
-    booked_seats_info_error = graphene.Boolean()
-    
-    # Field bersarang (nested) yang memerlukan resolver
-    route = graphene.Field(Route)
-    vehicle = graphene.Field(Vehicle)
-    driver = graphene.Field(Driver)
-
-    def resolve_departure_time_formatted(self, info, format_str='%d %B %Y, %H:%M'):
-        """Resolver untuk memformat tanggal keberangkatan."""
-        if self.departure_time:
+    if (parent, field) in NESTED_ROUTES:
+        service, path, fk = NESTED_ROUTES[(parent, field)]
+        linked_id = source.get(fk)
+        if not linked_id:
+            return None
+        return service_request(service, path + "/" + str(linked_id))
+    if parent == "Vehicle" and field == "seatLayoutDefinition":
+        linked_id = source.get("id")
+        if linked_id:
+            return service_request("VEHICLE_SERVICE", f"/api/vehicles/{linked_id}/seat_layout")
+    if parent == "Booking" and field == "numSeats":
+        return len(source.get("booked_seat_ids") or [])
+    if field in ("departureTimeFormatted", "createdAtFormatted"):
+        raw = source.get("departure_time" if field.startswith("departure") else "created_at")
+        if raw:
             try:
-                dt_obj = datetime.datetime.fromisoformat(self.departure_time)
-                return dt_obj.strftime(format_str)
-            except (ValueError, TypeError):
-                return "Format Waktu Invalid"
-        return "Tidak Tersedia"
-
-    def resolve_route(self, info):
-        """Resolver untuk mendapatkan detail Rute berdasarkan route_id."""
-        url = f"{SERVICE_URLS['ROUTE_SERVICE']}/api/routes/{self.route_id}"
-        data = fetch_data(url, f"route details for ticket {self.id}")
-        return Route(**data) if data else None
-
-    def resolve_vehicle(self, info):
-        """Resolver untuk mendapatkan detail Kendaraan berdasarkan vehicle_id."""
-        url = f"{SERVICE_URLS['VEHICLE_SERVICE']}/api/vehicles/{self.vehicle_id}"
-        data = fetch_data(url, f"vehicle details for ticket {self.id}")
-        return Vehicle(**data) if data else None
-
-    def resolve_driver(self, info):
-        """Resolver untuk mendapatkan detail Driver berdasarkan driver_id."""
-        if self.driver_id:
-            url = f"{SERVICE_URLS['DRIVER_SERVICE']}/api/drivers/{self.driver_id}"
-            data = fetch_data(url, f"driver details for ticket {self.id}")
-            return Driver(**data) if data else None
+                return datetime.datetime.fromisoformat(raw).strftime("%d %B %Y, %H:%M")
+            except (TypeError, ValueError):
+                return None
         return None
+    if field in source:
+        return source[field]
+    return source.get(camel_to_snake(field))
 
-class Booking(graphene.ObjectType):
-    """Mewakili data sebuah Booking."""
-    id = graphene.ID()
-    customer_name = graphene.String()
-    ticket_id = graphene.Int()
-    booked_seat_ids = graphene.List(graphene.String)
-    num_seats = graphene.Int()
-    total_price = graphene.Float()
-    payment_status = graphene.String()
-    payment_code = graphene.String()
-    booking_code = graphene.String()
-    created_at = graphene.String()
-    created_at_formatted = graphene.String()
 
-    # Field bersarang (nested) yang memerlukan resolver
-    ticket = graphene.Field(Ticket)
-
-    def resolve_num_seats(self, info):
-        """Resolver untuk menghitung jumlah kursi yang dipesan."""
-        return len(self.booked_seat_ids) if isinstance(self.booked_seat_ids, list) else 0
-
-    def resolve_created_at_formatted(self, info, format_str='%d %B %Y, %H:%M'):
-        """Resolver untuk memformat tanggal pembuatan booking."""
-        if self.created_at:
-            try:
-                dt_obj = datetime.datetime.fromisoformat(self.created_at)
-                return dt_obj.strftime(format_str)
-            except (ValueError, TypeError):
-                return "Format Waktu Invalid"
-        return "Tidak Tersedia"
-
-    def resolve_ticket(self, info):
-        """Resolver untuk mendapatkan detail Tiket berdasarkan ticket_id."""
-        url = f"{SERVICE_URLS['TICKET_SERVICE']}/tickets/{self.ticket_id}"
-        data = fetch_data(url, f"ticket details for booking {self.id}")
-        return Ticket(**data) if data else None
-
-class Query(graphene.ObjectType):
-    """Root Query untuk semua entitas."""
-    
-    # --- Booking Queries ---
-    all_bookings = graphene.List(Booking, description="Mengambil semua data booking.")
-    booking = graphene.Field(Booking, id=graphene.ID(required=True), description="Mengambil data booking tunggal berdasarkan ID.")
-
-    def resolve_all_bookings(self, info):
-        url = f"{SERVICE_URLS['BOOKING_SERVICE']}/api/bookings"
-        data = fetch_data(url, "all bookings")
-        return [Booking(**item) for item in data] if data else []
-
-    def resolve_booking(self, info, id):
-        url = f"{SERVICE_URLS['BOOKING_SERVICE']}/api/bookings/{id}"
-        data = fetch_data(url, f"booking id={id}")
-        return Booking(**data) if data else None
-
-    # --- Ticket Queries ---
-    all_tickets = graphene.List(Ticket, description="Mengambil semua data tiket yang tersedia.")
-    ticket = graphene.Field(Ticket, id=graphene.ID(required=True), description="Mengambil data tiket tunggal berdasarkan ID.")
-    
-    def resolve_all_tickets(self, info):
-        url = f"{SERVICE_URLS['TICKET_SERVICE']}/tickets"
-        data = fetch_data(url, "all tickets")
-        return [Ticket(**item) for item in data] if data else []
-
-    def resolve_ticket(self, info, id):
-        url = f"{SERVICE_URLS['TICKET_SERVICE']}/tickets/{id}"
-        data = fetch_data(url, f"ticket id={id}")
-        return Ticket(**data) if data else None
-
-    # --- Vehicle Queries ---
-    all_vehicles = graphene.List(Vehicle, description="Mengambil semua data kendaraan.")
-    vehicle = graphene.Field(Vehicle, id=graphene.ID(required=True), description="Mengambil data kendaraan tunggal berdasarkan ID.")
-
-    def resolve_all_vehicles(self, info):
-        url = f"{SERVICE_URLS['VEHICLE_SERVICE']}/api/vehicles"
-        data = fetch_data(url, "all vehicles")
-        return [Vehicle(**item) for item in data] if data else []
-
-    def resolve_vehicle(self, info, id):
-        url = f"{SERVICE_URLS['VEHICLE_SERVICE']}/api/vehicles/{id}"
-        data = fetch_data(url, f"vehicle id={id}")
-        return Vehicle(**data) if data else None
-
-    # --- Driver Queries ---
-    all_drivers = graphene.List(Driver, description="Mengambil semua data driver.")
-    driver = graphene.Field(Driver, id=graphene.ID(required=True), description="Mengambil data driver tunggal berdasarkan ID.")
-
-    def resolve_all_drivers(self, info):
-        url = f"{SERVICE_URLS['DRIVER_SERVICE']}/api/drivers"
-        data = fetch_data(url, "all drivers")
-        return [Driver(**item) for item in data] if data else []
-
-    def resolve_driver(self, info, id):
-        url = f"{SERVICE_URLS['DRIVER_SERVICE']}/api/drivers/{id}"
-        data = fetch_data(url, f"driver id={id}")
-        return Driver(**data) if data else None
-
-    # --- Route Queries ---
-    all_routes = graphene.List(Route, description="Mengambil semua data rute.")
-    route = graphene.Field(Route, id=graphene.ID(required=True), description="Mengambil data rute tunggal berdasarkan ID.")
-
-    def resolve_all_routes(self, info):
-        url = f"{SERVICE_URLS['ROUTE_SERVICE']}/api/routes"
-        data = fetch_data(url, "all routes")
-        return [Route(**item) for item in data] if data else []
-
-    def resolve_route(self, info, id):
-        url = f"{SERVICE_URLS['ROUTE_SERVICE']}/api/routes/{id}"
-        data = fetch_data(url, f"route id={id}")
-        return Route(**data) if data else None
-
-# --- Skema GraphQL ---
-schema = graphene.Schema(query=Query)
-
-# --- Endpoint Flask ---
-# Menambahkan endpoint '/graphql'. 
-# graphiql=True akan menyediakan IDE di browser untuk testing.
-app.add_url_rule(
-    '/graphql',
-    view_func=GraphQLView.as_view(
-        'graphql',
-        schema=schema,
-        graphiql=True 
+@app.route("/graphql", methods=["GET", "POST"])
+def graphql_endpoint():
+    if request.method == "GET":
+        # Minimal built-in query tester: no CDN dependencies or external API token.
+        return Response(GRAPHQL_TESTER_HTML, mimetype="text/html")
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict) or not isinstance(payload.get("query"), str):
+        return jsonify({"errors": [{"message": "Send JSON with a GraphQL query string"}]}), 400
+    variables = payload.get("variables")
+    if variables is not None and not isinstance(variables, dict):
+        return jsonify({"errors": [{"message": "variables must be an object"}]}), 400
+    result = graphql_sync(
+        schema, payload["query"], field_resolver=resolve_field,
+        variable_values=variables,
+        operation_name=payload.get("operationName"),
     )
-)
+    response = {"data": result.data}
+    if result.errors:
+        response["errors"] = [e.formatted for e in result.errors]
+    # GraphQL execution errors are represented in the response body;
+    # malformed documents use HTTP 400.
+    code = 400 if result.errors and result.data is None else 200
+    return jsonify(response), code
 
-@app.route('/')
+
+@app.get("/health")
+def health():
+    return jsonify({"service": "graphql_gateway", "status": "ok"})
+
+
+@app.get("/")
 def index():
-    """Halaman utama yang memberikan link ke antarmuka GraphiQL."""
-    return """
-    <h1>GraphQL Gateway</h1>
-    <p>Selamat datang di API Gateway. Silakan gunakan antarmuka GraphiQL untuk menjalankan query.</p>
-    <p><a href="/graphql">Buka GraphiQL</a></p>
-    """
+    return ('<h1>Project-IAE GraphQL Gateway</h1>'
+            '<p>Test REST at <a href="http://localhost:5005/api/routes">localhost:5005/api/routes</a>.</p>'
+            '<p>Run queries and mutations in the <a href="/graphql">GraphQL Tester</a>.</p>')
 
-if __name__ == '__main__':
-    # Menjalankan server Flask di port 5000
-    app.run(port=5000, debug=True)
+
+GRAPHQL_TESTER_HTML = """<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project IAE · GraphQL Tester</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#f2f6fc;color:#183052;margin:0;padding:28px}
+main{max-width:1060px;margin:auto}h1{margin-bottom:7px}p{color:#53667e}
+section{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+textarea,pre{box-sizing:border-box;width:100%;min-height:330px;border:1px solid #b8cde8;border-radius:11px;padding:17px;background:#fff;color:#1b304e;font:14px/1.5 Consolas,monospace}
+pre{overflow:auto;white-space:pre-wrap}
+button{background:#1c5ca8;color:#fff;padding:12px 19px;border:0;border-radius:8px;font-weight:700;cursor:pointer;margin:9px 7px 14px 0}
+small{color:#5b738c}@media(max-width:750px){section{grid-template-columns:1fr}}
+</style></head><body><main><h1>Project IAE · GraphQL Tester</h1>
+<p>Service API → GraphQL Gateway → Query / Mutation. All data stays in your local Docker instance.</p>
+<button onclick="preset('query')">Query allRoutes</button>
+<button onclick="preset('mutation')">Mutation createRoute</button>
+<button onclick="run()">▶ Run GraphQL</button>
+<section><div><h3>GraphQL</h3><textarea id="query">query {
+  allRoutes { id origin destination duration distance }
+}</textarea></div>
+<div><h3>Response JSON</h3><pre id="output">Klik Run GraphQL untuk menjalankan query.</pre></div></section>
+<p><small>Endpoint: POST /graphql · REST example: localhost:5005/api/routes</small></p></main>
+<script>
+function preset(kind){
+ document.getElementById('query').value=kind==='query'
+ ? 'query {\\n  allRoutes { id origin destination duration distance }\\n}'
+ : 'mutation {\\n  createRoute(input: {origin: "Jakarta", destination: "Surabaya", duration: "9 Jam", distance: "780 KM"}) {\\n    id origin destination duration distance\\n  }\\n}';
+}
+async function run(){
+ const box=document.getElementById('output');
+ box.textContent='Sending request...';
+ try{
+  const response=await fetch('/graphql',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({query:document.getElementById('query').value})});
+  const data=await response.json();
+  box.textContent=JSON.stringify(data,null,2);
+ }catch(error){box.textContent=String(error);}
+}
+</script></body></html>"""
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=False)
