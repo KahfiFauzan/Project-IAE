@@ -5,19 +5,17 @@ Browser query tester: GET /graphql
 All route data is fetched from Route Service REST API.
 """
 import datetime
-import json
 import logging
 import os
 import re
-from html import escape
 
 import requests
 from flask import Flask, jsonify, request, Response
 from flask_cors import CORS
 from graphql import (
-    build_schema, graphql_sync, GraphQLError, GraphQLScalarType
+    build_schema, graphql_sync, GraphQLError
 )
-from graphql.language import value_from_ast_untyped
+from graphql.utilities import value_from_ast_untyped
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
@@ -26,7 +24,8 @@ app = Flask(__name__)
 # This is a local development gateway; allow the local dashboard to query it.
 CORS(app, resources={r"/graphql": {"origins": [
     "http://localhost:5000", "http://127.0.0.1:5000",
-    "http://localhost:5500", "http://127.0.0.1:5500"
+    "http://localhost:5500", "http://127.0.0.1:5500",
+    "http://localhost:8080", "http://127.0.0.1:8080"
 ]}})
 
 SERVICE_URLS = {

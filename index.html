@@ -51,8 +51,8 @@
             <!-- Card untuk Total Users -->
             <div class="bg-white p-6 rounded-lg shadow-lg flex items-center justify-between">
                 <div>
-                    <p class="text-sm font-medium text-gray-500">Total Pengguna</p>
-                    <p id="total-users" class="text-3xl font-bold text-gray-800">...</p>
+                    <p class="text-sm font-medium text-gray-500">Total Rute</p>
+                    <p id="total-routes" class="text-3xl font-bold text-gray-800">...</p>
                 </div>
                 <div class="bg-purple-100 text-purple-600 rounded-full p-3">
                     <i class="fas fa-users fa-lg"></i>
@@ -89,7 +89,7 @@
                 query DashboardSummary {
                     allBookings { id }
                     allTickets { id }
-                    allUsers { id }
+                    allRoutes { id }
                     allVehicles { id }
                 }
             `;
@@ -124,7 +124,7 @@
         function updateStats(data) {
             document.getElementById('total-bookings').textContent = data.allBookings?.length ?? 'N/A';
             document.getElementById('total-tickets').textContent = data.allTickets?.length ?? 'N/A';
-            document.getElementById('total-users').textContent = data.allUsers?.length ?? 'N/A';
+            document.getElementById('total-routes').textContent = data.allRoutes?.length ?? 'N/A';
             document.getElementById('total-vehicles').textContent = data.allVehicles?.length ?? 'N/A';
         }
         

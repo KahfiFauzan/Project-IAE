@@ -2,6 +2,7 @@
 # Inside Docker, gateway calls services using Compose DNS (python-* service names).
 services:
   python-bookingservice:
+    profiles: [legacy]
     build:
       context: ./bookingservice
       dockerfile: Dockerfile
@@ -10,6 +11,7 @@ services:
     networks: [backend]
 
   python-driverservice:
+    profiles: [legacy]
     build:
       context: ./driverservice
       dockerfile: Dockerfile
@@ -33,10 +35,10 @@ services:
       USER_SERVICE_URL: http://python-userservice:5006
     depends_on:
       - python-routeservice
-      - python-userservice
     networks: [backend]
 
   python-paymentservice:
+    profiles: [legacy]
     build:
       context: ./paymentservice
       dockerfile: Dockerfile
@@ -57,6 +59,7 @@ services:
     networks: [backend]
 
   python-ticketservice:
+    profiles: [legacy]
     build:
       context: ./ticketservice
       dockerfile: Dockerfile
@@ -65,6 +68,7 @@ services:
     networks: [backend]
 
   python-vehicleservice:
+    profiles: [legacy]
     build:
       context: ./vehicleservice
       dockerfile: Dockerfile
@@ -73,6 +77,7 @@ services:
     networks: [backend]
 
   python-userservice:
+    profiles: [legacy]
     build:
       context: ./userservice
       dockerfile: Dockerfile
