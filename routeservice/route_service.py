@@ -1,4 +1,5 @@
 import os
+import secrets
 import datetime
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
@@ -6,7 +7,7 @@ from sqlalchemy import inspect, text
 from sqlalchemy.exc import OperationalError, ProgrammingError
 
 app = Flask(__name__)
-app.secret_key = os.getenv('ROUTE_SERVICE_SECRET_KEY', 'ROUTE_SERVICE_SUPER_SECRET_KEY_DEV') # Unique and from ENV
+app.secret_key = os.environ.get('ROUTE_SERVICE_SECRET_KEY') or secrets.token_hex(32)
 
 base_dir = os.path.abspath(os.path.dirname(__file__))
 db_folder = os.path.join(base_dir, 'databases')
