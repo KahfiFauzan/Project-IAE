@@ -1,4 +1,5 @@
 import os
+import secrets
 import datetime
 import requests
 import json
@@ -21,8 +22,8 @@ logger = logging.getLogger('TicketService')
 
 # --- Flask App Initialization ---
 app = Flask(__name__)
-# Pastikan secret_key unik dan kuat untuk produksi
-app.secret_key = os.getenv('FLASK_SECRET_KEY', 'a_very_secret_and_unique_key_for_ticket_service_prod_12345')
+# Set FLASK_SECRET_KEY in production to keep sessions valid across restarts.
+app.secret_key = os.environ.get('FLASK_SECRET_KEY') or secrets.token_hex(32)
 
 # --- Caching Configuration ---
 cache = Cache(app, config={
