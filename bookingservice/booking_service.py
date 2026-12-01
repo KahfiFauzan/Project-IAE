@@ -1,4 +1,5 @@
 import os
+import secrets
 import datetime
 import random
 import string
@@ -24,8 +25,8 @@ logger = logging.getLogger('BookingService')
 
 # --- Flask App Initialization ---
 app = Flask(__name__)
-# Pastikan secret_key unik dan kuat untuk produksi. Gunakan os.getenv agar bisa diatur dari lingkungan.
-app.secret_key = os.getenv('FLASK_SECRET_KEY', 'e4a2b9f1d8c0a7e6b5d4c3f2a1b0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3c2')
+# Set FLASK_SECRET_KEY in production to keep sessions valid across restarts.
+app.secret_key = os.environ.get('FLASK_SECRET_KEY') or secrets.token_hex(32)
 
 # --- Database Configuration ---
 base_dir = os.path.abspath(os.path.dirname(__file__))
