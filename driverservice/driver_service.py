@@ -1,4 +1,5 @@
 import os
+import secrets
 import datetime
 import logging
 import requests # Though not used in this service, good to keep if inter-service calls were added
@@ -22,8 +23,8 @@ logger.addHandler(file_handler)
 
 # --- Flask App Initialization ---
 app = Flask(__name__)
-# Get secret key from environment variable, fallback to a strong development key
-app.secret_key = os.getenv('DRIVER_SERVICE_SECRET_KEY', 'a_very_secret_and_random_key_for_dev_driverservice_12345')
+# Set a persistent secret through the environment in production.
+app.secret_key = os.environ.get('DRIVER_SERVICE_SECRET_KEY') or secrets.token_hex(32)
 
 # --- Database Configuration ---
 base_dir = os.path.abspath(os.path.dirname(__file__))
